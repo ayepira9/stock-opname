@@ -23,7 +23,7 @@
                         linear-gradient(to bottom, rgba(15,23,42,0.03) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-    .wrap { max-width: 1160px; margin: 0 auto; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
     header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
       border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; background: var(--bg);
@@ -64,10 +64,32 @@
       border: 1px solid var(--border); background: var(--surface); padding: 10px 12px;
       margin-top: 12px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 14px;
     }
+    .output-card {
+      border: 1.5px solid var(--border); background: #fff; padding: 12px; margin-top: 12px;
+    }
+    .output-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .pill {
+      display: inline-block; padding: 2px 8px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .pill.masuk { background: #dcfce7; border-color: #166534; color: #14532d; }
+    .pill.keluar { background: #fee2e2; border-color: #991b1b; color: #7f1d1d; }
+    .pill.opname { background: #fef3c7; border-color: #92400e; color: #78350f; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); margin-top: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
     th, td { border-bottom: 1px solid var(--border-soft); padding: 8px 10px; text-align: left; white-space: nowrap; }
     th { background: var(--ink); color: #fff; font-size: 12px; text-transform: uppercase; }
+    .nama-link {
+      background: none; border: none; padding: 0; color: var(--ink);
+      text-decoration: underline; font-weight: 700; cursor: pointer;
+    }
+    .nama-link:hover { color: #2563eb; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; }
     .modal {
       display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
       align-items: center; justify-content: center; padding: 14px; z-index: 60;
@@ -75,15 +97,16 @@
     .modal.open { display: flex; }
     .modal-card {
       background: #fff; border: 2px solid var(--border); box-shadow: 6px 6px 0 var(--border);
-      padding: 18px; width: 100%; max-width: 400px; text-align: center;
+      padding: 18px; width: 100%; max-width: 420px; text-align: center;
     }
+    .modal-card.wide { max-width: 960px; text-align: left; max-height: 88vh; overflow: auto; }
     #qrBox { display: flex; justify-content: center; align-items: center; min-height: 190px; margin: 10px 0; }
     .toast {
       position: fixed; bottom: 16px; right: 16px; background: var(--ink); color: #fff;
       border: 1px solid #fff; padding: 10px 14px; font-size: 13px; display: none; z-index: 99;
     }
     @media print {
-      header, .tabs, .scan-box, .panel, .toast, #camPermModal, #ownerModal, .no-print { display: none !important; }
+      header, .tabs, .scan-box, .panel, .toast, #camPermModal, #ownerModal, #riwayatModal, .no-print { display: none !important; }
       #qrModal { display: flex !important; position: static; background: none; }
       .modal-card { box-shadow: none; border: 1px solid #000; }
     }
@@ -94,11 +117,10 @@
     <header>
       <div>
         <h1>INVENTORI &amp; QR STOCK OPNAME</h1>
-        <div style="font-size:12px;color:var(--muted)">No QR Angka &bull; Masuk Kantor &bull; Keluar Bar/Kitchen/Server &bull; PIN Owner</div>
+        <div style="font-size:12px;color:var(--muted)">No QR Angka &bull; Masuk Kantor &bull; Keluar Bar/Kitchen/Server &bull; Riwayat Per Karyawan</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <span class="badge">GitHub + Sheets</span>
-        <button id="btnTop" type="button" class="ghost sm" style="display:none" onclick="bukaTabBaru()">Buka di Tab Baru</button>
       </div>
     </header>
 
@@ -124,6 +146,15 @@
       </div>
       <div id="reader"></div>
       <div id="scanMsg" class="msg">Target aktif: <b id="targetTxt">Transaksi (No QR)</b>.</div>
+
+      <!-- Hasil Output Scan QR & Transaksi Terakhir -->
+      <div id="outputScanBox" class="output-card" style="display:none">
+        <div class="output-head">
+          <strong style="font-size:12px;text-transform:uppercase">Hasil Output Scan QR / Transaksi</strong>
+          <span id="outTipeBadge" class="pill">-</span>
+        </div>
+        <div id="outDetailGrid" class="summary" style="margin-top:0"></div>
+      </div>
     </div>
 
     <!-- TAB 1: TRANSAKSI -->
@@ -132,20 +163,20 @@
         <div class="grid">
           <div>
             <label>Tipe Barang</label>
-            <select id="tr-tipe" onchange="syncSection()">
+            <select id="tr-tipe" onchange="syncSection();previewTr()">
               <option value="MASUK_KANTOR">Barang Masuk Kantor (+ Qty Awal &amp; Sisa)</option>
               <option value="KELUAR_KANTOR">Keluar Kantor (- Pengambilan)</option>
             </select>
           </div>
-          <div><label>Section</label><select id="tr-section"></select></div>
+          <div><label>Section</label><select id="tr-section" onchange="previewTr()"></select></div>
           <div><label>Nama Karyawan</label><select id="tr-karyawan"></select></div>
           <div><label>No QR (Angka)</label><input id="tr-noqr" inputmode="numeric" placeholder="Contoh: 725016" oninput="onlyDigits(this);previewTr()" required /></div>
           <div><label>Quantity</label><input id="tr-qty" type="number" step="any" min="0.001" oninput="previewTr()" required /></div>
-          <div><label>Tanggal</label><input id="tr-tanggal" type="date" required /></div>
-          <div><label>Keterangan</label><input id="tr-ket" value="-" /></div>
+          <div><label>Tanggal</label><input id="tr-tanggal" type="date" onchange="previewTr()" required /></div>
+          <div><label>Keterangan</label><input id="tr-ket" value="-" oninput="previewTr()" /></div>
         </div>
         <div class="summary" id="tr-prev">
-          <span>Produk: <b>-</b></span><span>Satuan: <b>-</b></span><span>Qty Awal: <b>0</b></span><span>Qty Sisa: <b>0</b></span><span>Estimasi: <b>0</b></span>
+          <span>Produk: <b>-</b></span><span>Tipe: <b>-</b></span><span>Section: <b>-</b></span><span>Tanggal: <b>-</b></span><span>Qty Awal: <b>0</b></span><span>Qty Sisa: <b>0</b></span><span>Estimasi: <b>0</b></span>
         </div>
         <div class="actions"><button type="submit">Simpan Transaksi</button></div>
       </form>
@@ -212,19 +243,60 @@
 
     <!-- TAB 4: TABEL INPUT & LOG -->
     <section id="tab-tabel" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <strong style="font-size:13px;text-transform:uppercase">Klik Nama Karyawan untuk Lihat Riwayat Kelola</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="filter-section" style="width:auto" onchange="renderTables()">
+            <option value="">Semua Section</option>
+          </select>
+          <select id="filter-tipe" style="width:auto" onchange="renderTables()">
+            <option value="">Semua Tipe Barang</option>
+            <option value="MASUK_KANTOR">MASUK_KANTOR</option>
+            <option value="KELUAR_KANTOR">KELUAR_KANTOR</option>
+            <option value="OPNAME">OPNAME / KOREKSI</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="karyawan-chips" class="chips"></div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>No</th><th>Tanggal</th><th>Nama Bahan Baku</th><th>No QR</th>
-              <th>Keterangan</th><th>Quantity Awal</th><th>Pengambilan</th>
-              <th>Quantity Sisa</th><th>Section</th><th>Karyawan</th>
+              <th>No</th><th>Tanggal</th><th>Section</th><th>Tipe Barang</th>
+              <th>Karyawan (Klik)</th><th>Nama Bahan Baku</th><th>No QR</th>
+              <th>Qty Awal</th><th>Pengambilan</th><th>Qty Sisa</th><th>Keterangan</th>
             </tr>
           </thead>
           <tbody id="tbl-log"></tbody>
         </table>
       </div>
     </section>
+  </div>
+
+  <!-- MODAL RIWAYAT KELOLA PER KARYAWAN -->
+  <div id="riwayatModal" class="modal" onclick="if(event.target===this)tutupRiwayat()">
+    <div class="modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+        <div>
+          <h3 id="rw-title" style="margin:0">Riwayat Kelola</h3>
+          <div id="rw-sub" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+        <button type="button" class="sm ghost" onclick="tutupRiwayat()">Tutup</button>
+      </div>
+      <div class="table-wrap" style="margin-top:0">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th><th>Section</th><th>Tipe Barang</th><th>Nama Bahan Baku</th>
+              <th>No QR</th><th>Qty Awal</th><th>Pengambilan</th><th>Qty Sisa</th><th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="rw-tbody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL POP-UP IZIN KAMERA -->
@@ -284,24 +356,20 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // Ganti dengan URL Web App Google Apps Script kamu (hasil Deploy -> Web app -> Anyone)
     const API_URL = "https://script.google.com/macros/s/AKfycbzPZXLmGzczifBeKcaV1UreCLwe01N4PQu5uO5ceBp96mQQAEgZ2Cq2metNg-tjL3QW/exec";
 
     const SECTIONS = ["Bar", "Kitchen", "Server", "Kantor"];
     const KARYAWAN = [
       "Arief", "Huda", "Diah", "Suci", "David", "Adelia Cantika",
-      "Yanuar", "Abe", "Winda", "Adel Apriliana", "Idul", "Admin"
+      "Yanuar", "Abe", "Winda", "Adel Apriliana", "Idul", "Admin", "Owner"
     ];
 
     let STATE = { produk: [], logs: [], opnameLogs: [] };
     let activeTarget = "transaksi";
+    let activeKaryawanFilter = "";
     let html5Qr = null;
-    let ownerMode = "edit";
 
     async function apiCall(action, payload = {}) {
-      if (!API_URL || API_URL.startsWith("ISI_URL_")) {
-        throw new Error("API_URL belum diisi di kode index.html.");
-      }
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -325,14 +393,51 @@
       inp.value = inp.value.replace(/\D/g, "");
     }
 
+    function labelTipe(tipe) {
+      if (tipe === "MASUK_KANTOR") return "Barang Masuk Kantor";
+      if (tipe === "KELUAR_KANTOR") return "Keluar Kantor";
+      return tipe || "-";
+    }
+
+    function pillClass(tipe) {
+      if (tipe === "MASUK_KANTOR") return "pill masuk";
+      if (tipe === "KELUAR_KANTOR") return "pill keluar";
+      return "pill opname";
+    }
+
+    function tampilkanOutputRingkas(info) {
+      const box = document.getElementById("outputScanBox");
+      const badge = document.getElementById("outTipeBadge");
+      const grid = document.getElementById("outDetailGrid");
+      const tipe = info.tipe || "-";
+
+      badge.className = pillClass(tipe);
+      badge.textContent = `${labelTipe(tipe)} (${tipe})`;
+
+      grid.innerHTML =
+        `<span>No QR: <b>${info.noQr || "-"}</b></span>` +
+        `<span>Produk: <b>${info.nama || "-"}</b></span>` +
+        `<span>Section: <b>${info.section || "-"}</b></span>` +
+        `<span>Tanggal: <b>${info.tanggal || "-"}</b></span>` +
+        `<span>Karyawan: <b>${info.karyawan || "-"}</b></span>` +
+        `<span>Qty: <b>${info.qty ?? "-"} ${info.satuan || ""}</b></span>` +
+        `<span>Sisa: <b>${info.qtySisa ?? "-"} ${info.satuan || ""}</b></span>` +
+        `<span>Keterangan: <b>${info.keterangan || "-"}</b></span>`;
+
+      box.style.display = "block";
+    }
+
     function initSelects() {
       ["tr-section", "pr-section", "op-section"].forEach(id => {
         const sel = document.getElementById(id);
         sel.innerHTML = SECTIONS.map(s => `<option value="${s}">${s}</option>`).join("");
       });
+      const fSec = document.getElementById("filter-section");
+      fSec.innerHTML = `<option value="">Semua Section</option>` + SECTIONS.map(s => `<option value="${s}">${s}</option>`).join("");
+
       ["tr-karyawan", "pr-karyawan", "op-karyawan"].forEach(id => {
         const sel = document.getElementById(id);
-        sel.innerHTML = KARYAWAN.map(k => `<option value="${k}">${k}</option>`).join("");
+        sel.innerHTML = KARYAWAN.filter(k => k !== "Owner").map(k => `<option value="${k}">${k}</option>`).join("");
       });
       document.getElementById("tr-tanggal").value = new Date().toISOString().slice(0, 10);
       syncSection();
@@ -340,8 +445,7 @@
 
     function syncSection() {
       const tipe = document.getElementById("tr-tipe").value;
-      const sec = document.getElementById("tr-section");
-      sec.value = tipe === "MASUK_KANTOR" ? "Kantor" : "Bar";
+      document.getElementById("tr-section").value = tipe === "MASUK_KANTOR" ? "Kantor" : "Bar";
     }
 
     function gantiTab(name, btn) {
@@ -365,13 +469,17 @@
     function previewTr() {
       const p = findProduk(document.getElementById("tr-noqr").value);
       const tipe = document.getElementById("tr-tipe").value;
+      const sec = document.getElementById("tr-section").value;
+      const tgl = document.getElementById("tr-tanggal").value || "-";
       const qty = Number(document.getElementById("tr-qty").value) || 0;
       const awal = p ? p.qtyAwal : 0;
       const sisa = p ? p.qtySisa : 0;
       const est = tipe === "MASUK_KANTOR" ? sisa + qty : Math.max(0, sisa - qty);
       document.getElementById("tr-prev").innerHTML =
         `<span>Produk: <b>${p ? p.nama : "-"}</b></span>` +
-        `<span>Satuan: <b>${p ? p.satuan : "-"}</b></span>` +
+        `<span>Tipe: <b>${labelTipe(tipe)}</b></span>` +
+        `<span>Section: <b>${sec}</b></span>` +
+        `<span>Tanggal: <b>${tgl}</b></span>` +
         `<span>Qty Awal: <b>${awal}</b></span>` +
         `<span>Qty Sisa: <b>${sisa}</b></span>` +
         `<span>Estimasi: <b>${est}</b></span>`;
@@ -394,6 +502,49 @@
         `<span>Selisih: <b>${sel >= 0 ? "+" + sel : sel}</b></span>`;
     }
 
+    function renderChips() {
+      const names = Array.from(new Set([
+        ...KARYAWAN,
+        ...STATE.logs.map(l => l.karyawan).filter(Boolean)
+      ]));
+      const wrap = document.getElementById("karyawan-chips");
+      wrap.innerHTML =
+        `<button type="button" class="chip ${activeKaryawanFilter === "" ? "active" : ""}" onclick="setFilterKaryawan('')">Semua</button>` +
+        names.map(n =>
+          `<button type="button" class="chip ${activeKaryawanFilter === n ? "active" : ""}" onclick="bukaRiwayatKaryawan('${n.replace(/'/g, "\\'")}')">${n}</button>`
+        ).join("");
+    }
+
+    function setFilterKaryawan(nama) {
+      activeKaryawanFilter = nama;
+      renderChips();
+      renderTables();
+    }
+
+    function bukaRiwayatKaryawan(nama) {
+      const rows = STATE.logs.filter(l => l.karyawan === nama);
+      document.getElementById("rw-title").textContent = `Riwayat Kelola — ${nama}`;
+      document.getElementById("rw-sub").textContent = `Total catatan: ${rows.length}`;
+      document.getElementById("rw-tbody").innerHTML = rows.map(l => `
+        <tr>
+          <td>${l.tanggal || "-"}</td>
+          <td>${l.section || "-"}</td>
+          <td><span class="${pillClass(l.tipe)}">${labelTipe(l.tipe)}</span></td>
+          <td>${l.nama || "-"}</td>
+          <td style="font-family:monospace">${l.noQr || "-"}</td>
+          <td>${l.qtyAwal} ${l.satuan}</td>
+          <td>${l.pengambilan} ${l.satuan}</td>
+          <td><b>${l.qtySisa} ${l.satuan}</b></td>
+          <td>${l.keterangan || "-"}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="9">Belum ada riwayat kelola untuk ${nama}.</td></tr>`;
+      document.getElementById("riwayatModal").classList.add("open");
+    }
+
+    function tutupRiwayat() {
+      document.getElementById("riwayatModal").classList.remove("open");
+    }
+
     function renderTables() {
       const tbP = document.getElementById("tbl-produk");
       tbP.innerHTML = STATE.produk.map(p => `
@@ -411,21 +562,37 @@
         </tr>
       `).join("") || `<tr><td colspan="7">Belum ada data produk.</td></tr>`;
 
+      const fSec = document.getElementById("filter-section").value;
+      const fTipe = document.getElementById("filter-tipe").value;
+
+      const filteredLogs = STATE.logs.filter(l => {
+        if (activeKaryawanFilter && l.karyawan !== activeKaryawanFilter) return false;
+        if (fSec && l.section !== fSec) return false;
+        if (fTipe === "OPNAME" && !String(l.tipe || "").includes("OPNAME") && l.tipe !== "KOREKSI_OWNER") return false;
+        if (fTipe && fTipe !== "OPNAME" && l.tipe !== fTipe) return false;
+        return true;
+      });
+
       const tbL = document.getElementById("tbl-log");
-      tbL.innerHTML = STATE.logs.map(l => `
+      tbL.innerHTML = filteredLogs.map((l, i) => `
         <tr>
-          <td>${l.no}</td>
-          <td>${l.tanggal}</td>
-          <td>${l.nama}</td>
-          <td style="font-family:monospace">${l.noQr}</td>
-          <td>${l.keterangan}</td>
+          <td>${i + 1}</td>
+          <td>${l.tanggal || "-"}</td>
+          <td>${l.section || "-"}</td>
+          <td><span class="${pillClass(l.tipe)}">${labelTipe(l.tipe)}</span></td>
+          <td>
+            <button type="button" class="nama-link" onclick="bukaRiwayatKaryawan('${String(l.karyawan || "-").replace(/'/g, "\\'")}')">
+              ${l.karyawan || "-"}
+            </button>
+          </td>
+          <td>${l.nama || "-"}</td>
+          <td style="font-family:monospace">${l.noQr || "-"}</td>
           <td>${l.qtyAwal} ${l.satuan}</td>
           <td>${l.pengambilan} ${l.satuan}</td>
           <td><b>${l.qtySisa} ${l.satuan}</b></td>
-          <td>${l.section}</td>
-          <td>${l.karyawan}</td>
+          <td>${l.keterangan || "-"}</td>
         </tr>
-      `).join("") || `<tr><td colspan="10">Belum ada log transaksi.</td></tr>`;
+      `).join("") || `<tr><td colspan="11">Belum ada log transaksi sesuai filter.</td></tr>`;
     }
 
     async function muatData() {
@@ -433,6 +600,7 @@
         toast("Memuat data...");
         const data = await apiCall("ambilData");
         STATE = data;
+        renderChips();
         renderTables();
         previewTr();
         previewOp();
@@ -454,7 +622,19 @@
           tanggal: document.getElementById("tr-tanggal").value,
           keterangan: document.getElementById("tr-ket").value
         };
-        await apiCall("transaksi", payload);
+        const res = await apiCall("transaksi", payload);
+        tampilkanOutputRingkas({
+          tipe: res.tipe,
+          noQr: res.noQr,
+          nama: res.nama,
+          section: res.section,
+          tanggal: payload.tanggal,
+          karyawan: res.karyawan,
+          qty: payload.qty,
+          satuan: res.satuan,
+          qtySisa: res.qtySisa,
+          keterangan: payload.keterangan
+        });
         document.getElementById("tr-qty").value = "";
         toast("Transaksi tersimpan.");
         await muatData();
@@ -497,7 +677,19 @@
           karyawan: document.getElementById("op-karyawan").value,
           keterangan: document.getElementById("op-ket").value
         };
-        await apiCall("opname", payload);
+        const res = await apiCall("opname", payload);
+        tampilkanOutputRingkas({
+          tipe: "OPNAME_" + payload.mode,
+          noQr: res.noQr,
+          nama: res.nama,
+          section: payload.section,
+          tanggal: new Date().toISOString().slice(0, 10),
+          karyawan: payload.karyawan,
+          qty: payload.qtyFisik,
+          satuan: res.satuan,
+          qtySisa: res.qtyFisik,
+          keterangan: payload.keterangan
+        });
         toast("Opname tersimpan.");
         await muatData();
       } catch (err) {
@@ -506,7 +698,6 @@
     }
 
     function bukaOwnerEdit(noQr, qtyAwal, qtySisa) {
-      ownerMode = "edit";
       document.getElementById("ow-title").textContent = "Koreksi Stok Owner";
       document.getElementById("ow-noqr").value = noQr;
       document.getElementById("ow-awal").value = qtyAwal;
@@ -581,6 +772,12 @@
         toast("QR tidak berisi angka valid.");
         return;
       }
+      const p = findProduk(code);
+      const tipeAktif = activeTarget === "opname" ? "OPNAME_SCAN" : document.getElementById("tr-tipe").value;
+      const secAktif = activeTarget === "opname" ? document.getElementById("op-section").value : document.getElementById("tr-section").value;
+      const tglAktif = document.getElementById("tr-tanggal").value || new Date().toISOString().slice(0, 10);
+      const ketAktif = activeTarget === "opname" ? document.getElementById("op-ket").value : document.getElementById("tr-ket").value;
+
       if (activeTarget === "opname") {
         document.getElementById("op-noqr").value = code;
         previewOp();
@@ -588,7 +785,20 @@
         document.getElementById("tr-noqr").value = code;
         previewTr();
       }
-      document.getElementById("scanMsg").textContent = "Terbaca No QR: " + code;
+
+      document.getElementById("scanMsg").textContent = "Terbaca No QR: " + code + (p ? ` (${p.nama})` : "");
+      tampilkanOutputRingkas({
+        tipe: tipeAktif,
+        noQr: code,
+        nama: p ? p.nama : "Belum terdaftar",
+        section: p ? p.sectionDefault : secAktif,
+        tanggal: tglAktif,
+        karyawan: activeTarget === "opname" ? document.getElementById("op-karyawan").value : document.getElementById("tr-karyawan").value,
+        qty: p ? p.qtySisa : "-",
+        satuan: p ? p.satuan : "",
+        qtySisa: p ? p.qtySisa : "-",
+        keterangan: ketAktif || "Hasil scan QR"
+      });
       toast("No QR terbaca: " + code);
       stopKamera();
     }
@@ -697,6 +907,7 @@
     }
 
     initSelects();
+    renderChips();
     muatData();
   </script>
 </body>
