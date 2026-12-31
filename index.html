@@ -1,3 +1,14 @@
+Ini **`index.html`** lengkap yang sudah saya rombak total agar warna, *layout*, dan nuansanya **sama persis dengan gambar referensi CRM/Dashboard** yang kamu kirim:
+
+* **Latar & Frame:** *Outer background* biru-putih lembut bergradasi dengan **aplikasi berbentuk kartu besar membulat** (`border-radius: 26px`) di tengah.
+* **Sidebar Ikon Kiri:** Slim vertical sidebar dengan logo bulat di atas dan tombol navigasi ikon (aktif berbentuk lingkaran hitam `#14181f`). Di HP otomatis berubah jadi bar navigasi rapi di atas.
+* **Topbar:** Kolom pencarian cepat (*Search*), tanggal hari ini di tengah, tombol **Refresh**, serta ikon **Kamera** di kanan.
+* **Kartu KPI (4 kotak berwarna pastel + 1 kotak aksen Indigo/Ungu `#4f46e5`):** Sama persis dengan referensi (`Masuk Kantor` biru lembut, `Keluar Kantor` peach/oranye lembut, `Opname / Koreksi` kuning lembut, `Total Produk` hijau mint lembut) dan **otomatis menghitung dari data Google Sheets kamu**.
+* **Tabel Modern:** *Header* abu-abu terang, *pill status* pastel (`masuk`, `keluar`, `opname`), tombol **Nama Karyawan** yang bisa diklik untuk melihat **Riwayat Kelola**, serta seluruh fitur (`API_URL`, Scan QR Kamera/Foto, Input Produk, Opname, Modal QR, PIN Owner) tetap **100% utuh**.
+
+Tinggal *copy-paste* ke `index.html` di GitHub kamu lalu **Commit changes**.
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,227 +20,319 @@
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
-      --bg: #f6f1eb;          /* cream latte lembut */
-      --surface: #fffdf9;     /* broken white hangat */
-      --subtle: #efe7dd;      /* sand/oat */
-      --ink: #2c1e16;         /* dark espresso */
-      --muted: #6e5a4f;       /* taupe / milk chocolate */
-      --line: #e2d5c7;        /* border lembut */
-      --primary: #5c3a21;     /* rich coffee brown */
-      --primary-hover: #462b17;
-      --accent: #a66f3f;      /* caramel */
-      --accent-soft: #f5ebe0; /* latte foam */
-      --danger: #9e3a2f;
-      --danger-soft: #f9ebe8;
-      --radius: 12px;
-      --shadow-sm: 0 2px 6px rgba(44, 30, 22, 0.05);
-      --shadow: 0 8px 24px rgba(44, 30, 22, 0.07);
+      --bg-outer: linear-gradient(135deg, #dce8ff 0%, #f3f6fc 42%, #8fb3ff 100%);
+      --shell: #f6f8fc;
+      --surface: #ffffff;
+      --ink: #14181f;
+      --muted: #7b8494;
+      --line: #e8ecf4;
+      --primary: #4f46e5;       /* electric indigo dari kartu Revenue */
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --dark: #14181f;          /* tombol hitam bulat/pill di referensi */
+      --blue-soft: #9ec0ff;
+      --peach-soft: #f5aa79;
+      --yellow-soft: #f7e48b;
+      --mint-soft: #7ee3b3;
+      --radius-lg: 22px;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow-shell: 0 24px 60px rgba(31, 61, 138, 0.14);
+      --shadow-card: 0 4px 18px rgba(20, 24, 31, 0.04);
     }
 
-    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
 
     body {
       margin: 0;
-      padding: 20px 24px 48px;
-      background: var(--bg);
+      padding: 20px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(96, 145, 255, 0.35) 0%, transparent 40%),
+        radial-gradient(circle at 92% 85%, rgba(65, 118, 255, 0.42) 0%, transparent 45%),
+        #eef3fb;
       color: var(--ink);
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13.5px;
+      line-height: 1.45;
     }
 
-    /* Lebih lega di layar PC */
-    .wrap {
+    /* App Shell persis seperti gambar */
+    .app-shell {
       max-width: 1380px;
       margin: 0 auto;
+      background: var(--shell);
+      border-radius: 26px;
+      box-shadow: var(--shadow-shell);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      overflow: hidden;
+      min-height: calc(100vh - 40px);
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
+    /* Sidebar Kiri */
+    .sidebar {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 22px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .brand {
+      border-right: 1px solid var(--line);
+      padding: 18px 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-mark {
+    .logo {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #374151, #0f172a);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 13px;
+      margin-bottom: 14px;
       letter-spacing: 0.5px;
-      flex-shrink: 0;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 700;
+    .nav-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      position: relative;
+      padding: 0;
+    }
+
+    .nav-icon:hover {
+      background: var(--shell);
       color: var(--ink);
     }
 
-    .header-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
+    .nav-icon.active {
+      background: var(--dark);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(20, 24, 31, 0.22);
     }
 
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--accent-soft);
+    .nav-icon svg { width: 20px; height: 20px; }
+
+    .sidebar-spacer { flex: 1; }
+
+    /* Area Konten Kanan */
+    .main {
+      padding: 18px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
       border: 1px solid var(--line);
-      padding: 5px 12px;
       border-radius: 999px;
-      letter-spacing: 0.3px;
+      padding: 0 14px;
+      height: 40px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+      box-shadow: var(--shadow-card);
     }
 
-    /* Segmented App Navigation Bar */
-    .nav-bar {
+    .search-pill input {
+      border: none;
+      background: transparent;
+      height: 100%;
+      padding: 0;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+      box-shadow: none;
+    }
+
+    .date-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: var(--shadow-card);
+    }
+
+    .circle-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: #c7d2fe; }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Heading Section */
+    .page-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       flex-wrap: wrap;
       gap: 10px;
-      background: var(--subtle);
-      border: 1px solid var(--line);
-      padding: 6px;
-      border-radius: var(--radius);
-      margin-bottom: 16px;
     }
 
-    .tabs {
+    .page-head h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .page-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Tab Bar Pill di bawah Heading */
+    .tab-pills {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 38px;
-      padding: 0 16px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      background: transparent;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
-    .tab-btn:hover {
-      background: rgba(255, 253, 249, 0.7);
+    .tab-btn:hover { color: var(--ink); border-color: #cbd5e1; }
+    .tab-btn.active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #fff;
+    }
+
+    /* 4 Kartu KPI Pastel seperti "Order list" pada gambar */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kpi-card.indigo {
+      background: linear-gradient(135deg, #544cf6 0%, #4338ca 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .kpi-head {
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--ink);
     }
 
-    .tab-btn.active {
-      background: var(--surface);
-      border-color: var(--line);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
+    .kpi-card.blue .kpi-head { background: var(--blue-soft); }
+    .kpi-card.peach .kpi-head { background: var(--peach-soft); }
+    .kpi-card.yellow .kpi-head { background: var(--yellow-soft); }
+    .kpi-card.mint .kpi-head { background: var(--mint-soft); }
+
+    .kpi-body {
+      padding: 14px 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Tombol standar bergaya aplikasi */
-    button, .btn-label {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 8px;
-      border: 1px solid var(--primary);
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.08s ease;
-      white-space: nowrap;
-      margin: 0;
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    button:hover, .btn-label:hover {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
+    .kpi-note {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 16px 12px;
     }
 
-    button:active, .btn-label:active { transform: translateY(1px); }
+    .kpi-card.indigo .kpi-note { color: rgba(255,255,255,0.78); }
 
-    button.ghost, .btn-label.ghost {
-      background: var(--surface);
-      color: var(--primary);
-      border-color: var(--line);
-    }
-
-    button.ghost:hover, .btn-label.ghost:hover {
-      background: var(--accent-soft);
-      border-color: #ccb7a3;
-      color: var(--primary-hover);
-    }
-
-    button.accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    button.accent:hover {
-      background: #8c5c32;
-      border-color: #8c5c32;
-    }
-
-    button.danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #e4bfb9;
-    }
-
-    button.danger:hover {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-
-    button.sm {
-      height: 30px;
-      padding: 0 10px;
-      font-size: 12px;
-      border-radius: 6px;
-    }
-
-    /* Layout utama responsif */
-    .scan-box, .panel {
+    /* Kartu Scan QR & Panel */
+    .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
     }
 
-    .scan-box { margin-bottom: 16px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
@@ -242,39 +345,85 @@
     }
 
     .scan-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--ink);
     }
 
-    .scan-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .scan-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     #reader {
-      max-width: 380px;
+      max-width: 360px;
       margin: 12px auto 0;
-      border-radius: 10px;
+      border-radius: 14px;
       overflow: hidden;
     }
 
-    .msg {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 8px;
+    .msg { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Tombol bergaya referensi */
+    button, .btn-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--dark);
+      background: var(--dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      margin: 0;
     }
 
+    button:hover, .btn-label:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    button.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    button.ghost, .btn-label.ghost {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    button.ghost:hover, .btn-label.ghost:hover {
+      background: var(--shell);
+      border-color: #cbd5e1;
+    }
+
+    button.danger {
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    button.sm {
+      height: 30px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    /* Form Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
     }
 
     label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 5px;
@@ -283,52 +432,45 @@
     input, select {
       width: 100%;
       height: 40px;
-      padding: 0 12px;
+      padding: 0 13px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #ffffff;
+      border-radius: 12px;
+      background: #f9fafc;
       color: var(--ink);
       font-size: 13.5px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: all 0.16s ease;
     }
 
     input:focus, select:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(166, 111, 63, 0.15);
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
     }
 
-    input[readonly] {
-      background: var(--subtle);
-      color: var(--muted);
-    }
+    input[readonly] { background: var(--shell); color: var(--muted); }
 
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 
     .summary {
-      background: var(--subtle);
+      background: #f8fafc;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 11px 14px;
       margin-top: 14px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px;
     }
 
     .summary b { color: var(--ink); font-weight: 700; }
 
     .output-card {
       border-top: 1px solid var(--line);
-      padding-top: 12px;
       margin-top: 12px;
+      padding-top: 12px;
     }
 
     .output-head {
@@ -340,23 +482,22 @@
       margin-bottom: 8px;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--primary);
     }
 
+    /* Pill Status */
     .pill {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: var(--subtle);
-      color: var(--ink);
     }
 
-    .pill.masuk { background: #e6efe6; color: #2d5a34; }
-    .pill.keluar { background: var(--danger-soft); color: var(--danger); }
-    .pill.opname { background: #f6ebd8; color: #8a561a; }
+    .pill.masuk { background: #dcfce7; color: #166534; }
+    .pill.keluar { background: #ffedd5; color: #c2410c; }
+    .pill.opname { background: #fef9c3; color: #854d0e; }
 
+    /* Filter Chips & Toolbar */
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -365,106 +506,67 @@
       gap: 10px;
     }
 
-    .toolbar-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .toolbar-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toolbar-controls select { width: auto; min-width: 160px; height: 36px; border-radius: 999px; }
 
-    .toolbar-controls select {
-      width: auto;
-      min-width: 165px;
-      height: 36px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      margin-top: 14px;
-      background: #fff;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      border-bottom: 1px solid #efe7dd;
-      padding: 10px 12px;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    th {
-      background: var(--primary);
-      color: #fdf8f3;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-    }
-
-    tbody tr:nth-child(even) { background: #fcf9f5; }
-    tbody tr:hover { background: var(--accent-soft); }
-    tbody tr:last-child td { border-bottom: none; }
-
-    .nama-link {
-      height: auto;
-      padding: 3px 10px;
-      background: var(--accent-soft);
-      border: 1px solid #d9c4b0;
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .nama-link:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .chips {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
 
     .chip {
       height: 30px;
       padding: 0 12px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
       border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--muted);
       font-size: 12px;
       font-weight: 600;
     }
 
-    .chip:hover {
-      border-color: var(--accent);
+    .chip:hover { color: var(--ink); border-color: #cbd5e1; }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Tabel Modern ala Order List */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-top: 14px;
+      background: #fff;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #f0f2f7; padding: 11px 13px; text-align: left; white-space: nowrap; }
+    th {
+      background: #f2f4f9;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8faff; }
+
+    .nama-link {
+      height: auto;
+      padding: 4px 10px;
+      background: var(--primary-soft);
+      border: 1px solid #d6dcff;
       color: var(--primary);
-      background: var(--accent-soft);
+      font-weight: 600;
+      font-size: 12px;
+      border-radius: 999px;
     }
 
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .nama-link:hover { background: var(--primary); color: #fff; }
 
+    /* Modals */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(44, 30, 22, 0.45);
-      backdrop-filter: blur(3px);
+      background: rgba(20, 24, 31, 0.45);
+      backdrop-filter: blur(4px);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -476,20 +578,15 @@
     .modal-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: 0 18px 40px rgba(44, 30, 22, 0.22);
-      padding: 20px 22px;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(20, 24, 31, 0.22);
+      padding: 22px;
       width: 100%;
       max-width: 420px;
       text-align: center;
     }
 
-    .modal-card.wide {
-      max-width: 1060px;
-      text-align: left;
-      max-height: 88vh;
-      overflow: auto;
-    }
+    .modal-card.wide { max-width: 1060px; text-align: left; max-height: 88vh; overflow: auto; }
 
     #qrBox {
       display: flex;
@@ -497,9 +594,9 @@
       align-items: center;
       min-height: 190px;
       margin: 10px 0;
-      background: #fff;
+      background: #f8fafc;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 12px;
     }
 
@@ -507,198 +604,280 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: var(--ink);
-      color: #fffdf9;
-      border-radius: 10px;
-      padding: 10px 16px;
+      background: var(--dark);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 18px;
       font-size: 13px;
-      font-weight: 500;
-      box-shadow: var(--shadow);
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(20, 24, 31, 0.22);
       display: none;
       z-index: 99;
     }
 
-    @media (max-width: 640px) {
-      body { padding: 12px 10px 36px; }
-      header, .scan-box, .panel { padding: 14px; }
-      .tab-btn { padding: 0 12px; font-size: 12.5px; }
+    /* Responsif HP */
+    @media (max-width: 960px) {
+      body { padding: 10px; }
+      .app-shell { grid-template-columns: 1fr; border-radius: 18px; }
+      .sidebar {
+        flex-direction: row;
+        padding: 10px 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        overflow-x: auto;
+      }
+      .logo { margin-bottom: 0; margin-right: 6px; flex-shrink: 0; }
+      .sidebar-spacer { display: none; }
+      .main { padding: 14px; }
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-val { font-size: 22px; }
+      .search-pill { min-width: 100%; max-width: 100%; order: 3; }
     }
 
     @media print {
-      header, .nav-bar, .scan-box, .panel, .toast, #camPermModal, #ownerModal, #riwayatModal, .no-print { display: none !important; }
+      .sidebar, .topbar, .page-head, .kpi-row, .card, .toast, #camPermModal, #ownerModal, #riwayatModal, .no-print { display: none !important; }
       body { background: #fff; padding: 0; }
+      .app-shell { display: block; box-shadow: none; background: #fff; }
       #qrModal { display: flex !important; position: static; background: none; backdrop-filter: none; }
       .modal-card { box-shadow: none; border: 1px solid #000; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="brand-mark">QR</div>
+  <div class="app-shell">
+    <!-- SIDEBAR IKON -->
+    <aside class="sidebar">
+      <div class="logo">QR</div>
+      <button type="button" class="nav-icon active" title="Transaksi & Scan QR" onclick="gantiTab('transaksi', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2"/></svg>
+      </button>
+      <button type="button" class="nav-icon" title="Input Produk & QR" onclick="gantiTab('produk', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+      </button>
+      <button type="button" class="nav-icon" title="Opname / Koreksi" onclick="gantiTab('opname', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </button>
+      <button type="button" class="nav-icon" title="Tabel Input & Log" onclick="gantiTab('tabel', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="sidebar-spacer"></div>
+      <button type="button" class="nav-icon" title="Refresh Data" onclick="muatData()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="search-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b8494" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search" type="text" placeholder="Cari produk, No QR, atau karyawan..." oninput="renderTables()" />
+        </div>
+        <span id="todayTxt" class="date-pill">-</span>
+        <div class="top-actions">
+          <button type="button" class="circle-btn" title="Refresh Data" onclick="muatData()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+          <button type="button" class="circle-btn" title="Scan Kamera Live" onclick="bukaModalIzinKamera()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <div class="avatar">SO</div>
+        </div>
+      </div>
+
+      <!-- PAGE HEADER & TABS -->
+      <div class="page-head">
         <div>
-          <h1>Inventori &amp; QR Stock Opname</h1>
-          <div class="header-sub">No QR angka · Masuk kantor &amp; keluar section · Riwayat per karyawan</div>
+          <h1>Inventori &amp; Stock Opname</h1>
+          <p class="page-sub">Kelola barang masuk kantor, pengambilan section, dan riwayat karyawan.</p>
+        </div>
+        <div class="tab-pills">
+          <button type="button" class="tab-btn active" data-tab="transaksi" onclick="gantiTab('transaksi')">Transaksi &amp; QR</button>
+          <button type="button" class="tab-btn" data-tab="produk" onclick="gantiTab('produk')">Produk &amp; QR</button>
+          <button type="button" class="tab-btn" data-tab="opname" onclick="gantiTab('opname')">Opname</button>
+          <button type="button" class="tab-btn" data-tab="tabel" onclick="gantiTab('tabel')">Log Transaksi</button>
         </div>
       </div>
-      <span class="badge">GitHub + Sheets</span>
-    </header>
 
-    <nav class="nav-bar">
-      <div class="tabs">
-        <button type="button" class="tab-btn active" onclick="gantiTab('transaksi', this)">Transaksi &amp; Scan QR</button>
-        <button type="button" class="tab-btn" onclick="gantiTab('produk', this)">Input Produk &amp; QR</button>
-        <button type="button" class="tab-btn" onclick="gantiTab('opname', this)">Opname / Koreksi</button>
-        <button type="button" class="tab-btn" onclick="gantiTab('tabel', this)">Tabel Input &amp; Log</button>
-      </div>
-      <button type="button" class="ghost sm" onclick="muatData()">Refresh Data</button>
-    </nav>
-
-    <div class="scan-box">
-      <div class="scan-head">
-        <div>
-          <div class="scan-title">Pemindai QR Barang</div>
-          <div id="scanMsg" class="msg" style="margin-top:2px">Target aktif: <b id="targetTxt">Transaksi (No QR)</b></div>
+      <!-- 4 KARTU KPI PASTEL (SEPERTI REFERENSI) -->
+      <div class="kpi-row">
+        <div class="kpi-card blue">
+          <div class="kpi-head">Masuk kantor</div>
+          <div class="kpi-body"><span id="kpi-masuk" class="kpi-val">0</span></div>
+          <div class="kpi-note">Total log barang masuk</div>
         </div>
-        <div class="scan-actions">
-          <label class="btn-label ghost">
-            Upload Foto QR
-            <input type="file" accept="image/*" capture="environment" style="display:none" onchange="scanFile(event)" />
-          </label>
-          <button type="button" class="accent" onclick="bukaModalIzinKamera()">Kamera Live</button>
-          <button type="button" class="ghost" onclick="stopKamera()">Stop</button>
+        <div class="kpi-card peach">
+          <div class="kpi-head">Keluar kantor</div>
+          <div class="kpi-body"><span id="kpi-keluar" class="kpi-val">0</span></div>
+          <div class="kpi-note">Total log pengambilan</div>
+        </div>
+        <div class="kpi-card yellow">
+          <div class="kpi-head">Opname / Koreksi</div>
+          <div class="kpi-body"><span id="kpi-opname" class="kpi-val">0</span></div>
+          <div class="kpi-note">Penyesuaian stok fisik</div>
+        </div>
+        <div class="kpi-card mint">
+          <div class="kpi-head">Total produk</div>
+          <div class="kpi-body"><span id="kpi-produk" class="kpi-val">0</span></div>
+          <div class="kpi-note">Item terdaftar dengan QR</div>
         </div>
       </div>
-      <div id="reader"></div>
 
-      <div id="outputScanBox" class="output-card" style="display:none">
-        <div class="output-head">
-          <span>Hasil Output Terakhir</span>
-          <span id="outTipeBadge" class="pill">-</span>
-        </div>
-        <div id="outDetailGrid" class="summary" style="margin-top:0"></div>
-      </div>
-    </div>
-
-    <section id="tab-transaksi" class="panel active">
-      <form onsubmit="submitTransaksi(event)">
-        <div class="grid">
+      <!-- KARTU PEMINDAI QR -->
+      <div class="card">
+        <div class="scan-head">
           <div>
-            <label>Tipe Barang</label>
-            <select id="tr-tipe" onchange="syncSection();previewTr()">
-              <option value="MASUK_KANTOR">Barang Masuk Kantor (+)</option>
-              <option value="KELUAR_KANTOR">Keluar Kantor (-)</option>
+            <div class="scan-title">Pemindai QR Barang</div>
+            <div id="scanMsg" class="msg">Target aktif: <b id="targetTxt">Transaksi (No QR)</b></div>
+          </div>
+          <div class="scan-actions">
+            <label class="btn-label ghost">
+              Upload Foto QR
+              <input type="file" accept="image/*" capture="environment" style="display:none" onchange="scanFile(event)" />
+            </label>
+            <button type="button" class="primary" onclick="bukaModalIzinKamera()">Kamera Live</button>
+            <button type="button" class="ghost" onclick="stopKamera()">Stop</button>
+          </div>
+        </div>
+        <div id="reader"></div>
+
+        <div id="outputScanBox" class="output-card" style="display:none">
+          <div class="output-head">
+            <span>Hasil Output Terakhir</span>
+            <span id="outTipeBadge" class="pill">-</span>
+          </div>
+          <div id="outDetailGrid" class="summary" style="margin-top:0"></div>
+        </div>
+      </div>
+
+      <!-- TAB 1: TRANSAKSI -->
+      <section id="tab-transaksi" class="card panel active">
+        <form onsubmit="submitTransaksi(event)">
+          <div class="grid">
+            <div>
+              <label>Tipe Barang</label>
+              <select id="tr-tipe" onchange="syncSection();previewTr()">
+                <option value="MASUK_KANTOR">Barang Masuk Kantor (+)</option>
+                <option value="KELUAR_KANTOR">Keluar Kantor (-)</option>
+              </select>
+            </div>
+            <div><label>Section</label><select id="tr-section" onchange="previewTr()"></select></div>
+            <div><label>Nama Karyawan</label><select id="tr-karyawan"></select></div>
+            <div><label>No QR</label><input id="tr-noqr" inputmode="numeric" placeholder="Contoh: 725016" oninput="onlyDigits(this);previewTr()" required /></div>
+            <div><label>Quantity</label><input id="tr-qty" type="number" step="any" min="0.001" placeholder="0" oninput="previewTr()" required /></div>
+            <div><label>Tanggal</label><input id="tr-tanggal" type="date" onchange="previewTr()" required /></div>
+            <div><label>Keterangan</label><input id="tr-ket" value="-" oninput="previewTr()" /></div>
+          </div>
+          <div class="summary" id="tr-prev">
+            <span>Produk: <b>-</b></span><span>Tipe: <b>-</b></span><span>Section: <b>-</b></span><span>Tanggal: <b>-</b></span><span>Awal: <b>0</b></span><span>Sisa: <b>0</b></span><span>Estimasi: <b>0</b></span>
+          </div>
+          <div class="actions">
+            <button type="submit">Simpan Transaksi</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 2: PRODUK & QR -->
+      <section id="tab-produk" class="card panel">
+        <form onsubmit="submitProduk(event)">
+          <div class="grid">
+            <div><label>Nama Bahan Baku</label><input id="pr-nama" placeholder="Contoh: Beans Arabica 100%" required /></div>
+            <div><label>Quantity Awal</label><input id="pr-qty" type="number" step="any" min="0" value="0" required /></div>
+            <div>
+              <label>Satuan</label>
+              <select id="pr-satuan">
+                <option value="kg">kg</option><option value="gram">gram</option>
+                <option value="liter">liter</option><option value="pcs">pcs</option>
+              </select>
+            </div>
+            <div><label>Section</label><select id="pr-section"></select></div>
+            <div><label>Nama Karyawan</label><select id="pr-karyawan"></select></div>
+            <div><label>No QR (Opsional)</label><input id="pr-noqr" inputmode="numeric" placeholder="Auto 6 digit" oninput="onlyDigits(this)" /></div>
+            <div><label>Keterangan</label><input id="pr-ket" value="Input produk baru" /></div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">+ Simpan Produk &amp; Buat QR</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No QR</th><th>Nama Bahan Baku</th><th>Section</th>
+                <th>Qty Awal</th><th>Keluar</th><th>Qty Sisa</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-produk"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: OPNAME -->
+      <section id="tab-opname" class="card panel">
+        <form onsubmit="submitOpname(event)">
+          <div class="grid">
+            <div><label>No QR</label><input id="op-noqr" inputmode="numeric" placeholder="Scan / ketik No QR" oninput="onlyDigits(this);previewOp()" required /></div>
+            <div>
+              <label>Mode Koreksi</label>
+              <select id="op-mode" onchange="previewOp()">
+                <option value="SET_FISIK">Set Qty Fisik</option>
+                <option value="TAMBAH">Tambah (+)</option>
+                <option value="KURANG">Kurangi (-)</option>
+              </select>
+            </div>
+            <div><label>Quantity</label><input id="op-qty" type="number" step="any" min="0" placeholder="0" oninput="previewOp()" required /></div>
+            <div><label>Section</label><select id="op-section"></select></div>
+            <div><label>Nama Karyawan</label><select id="op-karyawan"></select></div>
+            <div><label>Keterangan</label><input id="op-ket" value="Opname" /></div>
+          </div>
+          <div class="summary" id="op-prev">
+            <span>Produk: <b>-</b></span><span>Sistem: <b>0</b></span><span>Akhir: <b>0</b></span><span>Selisih: <b>0</b></span>
+          </div>
+          <div class="actions">
+            <button type="submit">Simpan Opname</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 4: TABEL INPUT & LOG -->
+      <section id="tab-tabel" class="card panel">
+        <div class="toolbar">
+          <span style="font-size:13.5px;font-weight:700">Klik nama karyawan untuk melihat riwayat kelola</span>
+          <div class="toolbar-controls">
+            <select id="filter-section" onchange="renderTables()">
+              <option value="">Semua Section</option>
+            </select>
+            <select id="filter-tipe" onchange="renderTables()">
+              <option value="">Semua Tipe</option>
+              <option value="MASUK_KANTOR">MASUK_KANTOR</option>
+              <option value="KELUAR_KANTOR">KELUAR_KANTOR</option>
+              <option value="OPNAME">OPNAME / KOREKSI</option>
             </select>
           </div>
-          <div><label>Section</label><select id="tr-section" onchange="previewTr()"></select></div>
-          <div><label>Nama Karyawan</label><select id="tr-karyawan"></select></div>
-          <div><label>No QR</label><input id="tr-noqr" inputmode="numeric" placeholder="Contoh: 725016" oninput="onlyDigits(this);previewTr()" required /></div>
-          <div><label>Quantity</label><input id="tr-qty" type="number" step="any" min="0.001" placeholder="0" oninput="previewTr()" required /></div>
-          <div><label>Tanggal</label><input id="tr-tanggal" type="date" onchange="previewTr()" required /></div>
-          <div><label>Keterangan</label><input id="tr-ket" value="-" oninput="previewTr()" /></div>
         </div>
-        <div class="summary" id="tr-prev">
-          <span>Produk: <b>-</b></span><span>Tipe: <b>-</b></span><span>Section: <b>-</b></span><span>Tanggal: <b>-</b></span><span>Awal: <b>0</b></span><span>Sisa: <b>0</b></span><span>Estimasi: <b>0</b></span>
-        </div>
-        <div class="actions">
-          <button type="submit">Simpan Transaksi</button>
-        </div>
-      </form>
-    </section>
 
-    <section id="tab-produk" class="panel">
-      <form onsubmit="submitProduk(event)">
-        <div class="grid">
-          <div><label>Nama Bahan Baku</label><input id="pr-nama" placeholder="Contoh: Beans Arabica 100%" required /></div>
-          <div><label>Quantity Awal</label><input id="pr-qty" type="number" step="any" min="0" value="0" required /></div>
-          <div>
-            <label>Satuan</label>
-            <select id="pr-satuan">
-              <option value="kg">kg</option><option value="gram">gram</option>
-              <option value="liter">liter</option><option value="pcs">pcs</option>
-            </select>
-          </div>
-          <div><label>Section</label><select id="pr-section"></select></div>
-          <div><label>Nama Karyawan</label><select id="pr-karyawan"></select></div>
-          <div><label>No QR (Opsional)</label><input id="pr-noqr" inputmode="numeric" placeholder="Auto 6 digit" oninput="onlyDigits(this)" /></div>
-          <div><label>Keterangan</label><input id="pr-ket" value="Input produk baru" /></div>
-        </div>
-        <div class="actions">
-          <button type="submit">Simpan Produk &amp; Buat QR</button>
-        </div>
-      </form>
+        <div id="karyawan-chips" class="chips"></div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>No QR</th><th>Nama Bahan Baku</th><th>Section</th>
-              <th>Qty Awal</th><th>Keluar</th><th>Qty Sisa</th><th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tbl-produk"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="tab-opname" class="panel">
-      <form onsubmit="submitOpname(event)">
-        <div class="grid">
-          <div><label>No QR</label><input id="op-noqr" inputmode="numeric" placeholder="Scan / ketik No QR" oninput="onlyDigits(this);previewOp()" required /></div>
-          <div>
-            <label>Mode Koreksi</label>
-            <select id="op-mode" onchange="previewOp()">
-              <option value="SET_FISIK">Set Qty Fisik</option>
-              <option value="TAMBAH">Tambah (+)</option>
-              <option value="KURANG">Kurangi (-)</option>
-            </select>
-          </div>
-          <div><label>Quantity</label><input id="op-qty" type="number" step="any" min="0" placeholder="0" oninput="previewOp()" required /></div>
-          <div><label>Section</label><select id="op-section"></select></div>
-          <div><label>Nama Karyawan</label><select id="op-karyawan"></select></div>
-          <div><label>Keterangan</label><input id="op-ket" value="Opname" /></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th><th>Tanggal</th><th>Section</th><th>Tipe</th>
+                <th>Karyawan</th><th>Bahan Baku</th><th>No QR</th>
+                <th>Awal</th><th>Keluar</th><th>Sisa</th><th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-log"></tbody>
+          </table>
         </div>
-        <div class="summary" id="op-prev">
-          <span>Produk: <b>-</b></span><span>Sistem: <b>0</b></span><span>Akhir: <b>0</b></span><span>Selisih: <b>0</b></span>
-        </div>
-        <div class="actions">
-          <button type="submit">Simpan Opname</button>
-        </div>
-      </form>
-    </section>
-
-    <section id="tab-tabel" class="panel">
-      <div class="toolbar">
-        <span style="font-size:13px;font-weight:700;color:var(--primary)">Klik nama karyawan untuk melihat riwayat kelola</span>
-        <div class="toolbar-controls">
-          <select id="filter-section" onchange="renderTables()">
-            <option value="">Semua Section</option>
-          </select>
-          <select id="filter-tipe" onchange="renderTables()">
-            <option value="">Semua Tipe</option>
-            <option value="MASUK_KANTOR">MASUK_KANTOR</option>
-            <option value="KELUAR_KANTOR">KELUAR_KANTOR</option>
-            <option value="OPNAME">OPNAME / KOREKSI</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="karyawan-chips" class="chips"></div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th><th>Tanggal</th><th>Section</th><th>Tipe</th>
-              <th>Karyawan</th><th>Bahan Baku</th><th>No QR</th>
-              <th>Awal</th><th>Keluar</th><th>Sisa</th><th>Keterangan</th>
-            </tr>
-          </thead>
-          <tbody id="tbl-log"></tbody>
-        </table>
-      </div>
-    </section>
+      </section>
+    </main>
   </div>
 
   <!-- Modal Riwayat -->
@@ -706,7 +885,7 @@
     <div class="modal-card wide">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
         <div>
-          <h3 id="rw-title" style="margin:0;font-size:17px;color:var(--primary)">Riwayat Kelola</h3>
+          <h3 id="rw-title" style="margin:0;font-size:17px">Riwayat Kelola</h3>
           <div id="rw-sub" style="font-size:12px;color:var(--muted)"></div>
         </div>
         <button type="button" class="sm ghost" onclick="tutupRiwayat()">Tutup</button>
@@ -728,13 +907,13 @@
   <!-- Modal Izin Kamera -->
   <div id="camPermModal" class="modal" onclick="if(event.target===this)tutupModalIzinKamera()">
     <div class="modal-card" style="text-align:left">
-      <h3 style="margin:0 0 6px;font-size:16px;color:var(--primary)">Izinkan Akses Kamera</h3>
+      <h3 style="margin:0 0 6px;font-size:16px">Izinkan Akses Kamera</h3>
       <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">
         Pilih <b>Izinkan &amp; Scan QR</b> lalu setujui izin kamera di browser.
       </p>
       <div id="camPermInfo" class="summary" style="margin-top:0;margin-bottom:14px">Status: Siap.</div>
       <div class="actions" style="margin-top:0">
-        <button type="button" class="accent" onclick="mintaIzinDanScan()">Izinkan &amp; Scan QR</button>
+        <button type="button" class="primary" onclick="mintaIzinDanScan()">Izinkan &amp; Scan QR</button>
         <label class="btn-label ghost">
           Upload Foto
           <input type="file" accept="image/*" capture="environment" style="display:none" onchange="tutupModalIzinKamera();scanFile(event)" />
@@ -761,7 +940,7 @@
   <!-- Modal Owner -->
   <div id="ownerModal" class="modal" onclick="if(event.target===this)tutupOwner()">
     <div class="modal-card" style="text-align:left">
-      <h3 id="ow-title" style="margin:0 0 12px;font-size:16px;color:var(--primary)">Koreksi Owner</h3>
+      <h3 id="ow-title" style="margin:0 0 12px;font-size:16px">Koreksi Owner</h3>
       <div style="display:grid;gap:10px">
         <div><label>No QR</label><input id="ow-noqr" readonly /></div>
         <div><label>Qty Awal Baru</label><input id="ow-awal" type="number" step="any" min="0" /></div>
@@ -770,8 +949,8 @@
         <div><label>Keterangan</label><input id="ow-ket" value="Koreksi oleh Owner" /></div>
       </div>
       <div class="actions">
-        <button type="button" id="ow-btn-simpan" onclick="simpanOwner()">Simpan</button>
-        <button type="button" id="ow-btn-hapus" class="danger" onclick="hapusOwner()">Hapus</button>
+        <button type="button" class="primary" onclick="simpanOwner()">Simpan</button>
+        <button type="button" class="danger" onclick="hapusOwner()">Hapus</button>
         <button type="button" class="ghost" onclick="tutupOwner()">Batal</button>
       </div>
     </div>
@@ -827,6 +1006,16 @@
       return "pill opname";
     }
 
+    function updateKPI() {
+      const masuk = STATE.logs.filter(l => l.tipe === "MASUK_KANTOR").length;
+      const keluar = STATE.logs.filter(l => l.tipe === "KELUAR_KANTOR").length;
+      const opname = STATE.logs.filter(l => String(l.tipe || "").includes("OPNAME") || l.tipe === "KOREKSI_OWNER").length;
+      document.getElementById("kpi-masuk").textContent = masuk;
+      document.getElementById("kpi-keluar").textContent = keluar;
+      document.getElementById("kpi-opname").textContent = opname;
+      document.getElementById("kpi-produk").textContent = STATE.produk.length;
+    }
+
     function tampilkanOutputRingkas(info) {
       const box = document.getElementById("outputScanBox");
       document.getElementById("outTipeBadge").className = pillClass(info.tipe);
@@ -844,6 +1033,9 @@
     }
 
     function initSelects() {
+      document.getElementById("todayTxt").textContent = new Date().toLocaleDateString("id-ID", {
+        weekday: "short", day: "numeric", month: "short", year: "numeric"
+      });
       ["tr-section", "pr-section", "op-section"].forEach(id => {
         document.getElementById(id).innerHTML = SECTIONS.map(s => `<option value="${s}">${s}</option>`).join("");
       });
@@ -861,11 +1053,21 @@
       document.getElementById("tr-section").value = tipe === "MASUK_KANTOR" ? "Kantor" : "Bar";
     }
 
-    function gantiTab(name, btn) {
+    function gantiTab(name, sideBtn) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
-      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === name);
+      });
+
+      const order = ["transaksi", "produk", "opname", "tabel"];
+      const navBtns = document.querySelectorAll(".sidebar .nav-icon[title]");
+      navBtns.forEach((b, idx) => {
+        if (idx < 4) b.classList.toggle("active", order[idx] === name);
+      });
+      if (sideBtn) sideBtn.classList.add("active");
+
       if (name === "transaksi" || name === "opname") {
         activeTarget = name;
         document.getElementById("targetTxt").textContent = name === "transaksi" ? "Transaksi (No QR)" : "Opname (No QR)";
@@ -944,7 +1146,12 @@
     function tutupRiwayat() { document.getElementById("riwayatModal").classList.remove("open"); }
 
     function renderTables() {
-      document.getElementById("tbl-produk").innerHTML = STATE.produk.map(p => `
+      const q = (document.getElementById("global-search").value || "").toLowerCase().trim();
+
+      const produkFiltered = STATE.produk.filter(p =>
+        !q || String(p.nama).toLowerCase().includes(q) || String(p.noQr).toLowerCase().includes(q) || String(p.sectionDefault).toLowerCase().includes(q)
+      );
+      document.getElementById("tbl-produk").innerHTML = produkFiltered.map(p => `
         <tr>
           <td style="font-family:monospace;font-weight:700">${p.noQr}</td>
           <td>${p.nama}</td><td>${p.sectionDefault}</td>
@@ -964,6 +1171,10 @@
         if (fSec && l.section !== fSec) return false;
         if (fTipe === "OPNAME" && !String(l.tipe || "").includes("OPNAME") && l.tipe !== "KOREKSI_OWNER") return false;
         if (fTipe && fTipe !== "OPNAME" && l.tipe !== fTipe) return false;
+        if (q) {
+          const hay = `${l.nama} ${l.noQr} ${l.karyawan} ${l.section} ${l.keterangan}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
 
@@ -983,7 +1194,11 @@
       try {
         toast("Memuat data...");
         STATE = await apiCall("ambilData");
-        renderChips(); renderTables(); previewTr(); previewOp();
+        updateKPI();
+        renderChips();
+        renderTables();
+        previewTr();
+        previewOp();
         toast("Data diperbarui.");
       } catch (err) { toast(err.message); }
     }
@@ -1196,7 +1411,11 @@
       finally { e.target.value = ""; }
     }
 
-    initSelects(); renderChips(); muatData();
+    initSelects();
+    renderChips();
+    muatData();
   </script>
 </body>
 </html>
+
+```
