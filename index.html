@@ -209,7 +209,6 @@
     }
 
     .page-sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
-
     .tab-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .tab-btn {
@@ -244,12 +243,6 @@
       flex-direction: column;
     }
 
-    .kpi-card.indigo {
-      background: linear-gradient(135deg, #544cf6 0%, #4338ca 100%);
-      color: #fff;
-      border-color: transparent;
-    }
-
     .kpi-head { padding: 10px 14px; font-size: 12px; font-weight: 600; color: var(--ink); }
     .kpi-card.blue .kpi-head { background: var(--blue-soft); }
     .kpi-card.peach .kpi-head { background: var(--peach-soft); }
@@ -266,7 +259,6 @@
 
     .kpi-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
     .kpi-note { font-size: 11px; color: var(--muted); padding: 0 16px 12px; }
-    .kpi-card.indigo .kpi-note { color: rgba(255,255,255,0.78); }
 
     .card {
       background: var(--surface);
@@ -279,17 +271,9 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    .scan-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
+    .scan-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .scan-title { font-size: 15px; font-weight: 700; color: var(--ink); }
     .scan-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
     #reader { max-width: 360px; margin: 12px auto 0; border-radius: 14px; overflow: hidden; }
     .msg { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
@@ -321,7 +305,6 @@
     button.sm { height: 30px; padding: 0 12px; font-size: 12px; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
-
     label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
 
     input, select {
@@ -363,16 +346,7 @@
     .summary b { color: var(--ink); font-weight: 700; }
 
     .output-card { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
-    .output-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
+    .output-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; }
 
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .pill.masuk { background: #dcfce7; color: #166534; }
@@ -384,30 +358,14 @@
     .toolbar-controls select { width: auto; min-width: 160px; height: 36px; border-radius: 999px; }
 
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-    .chip {
-      height: 30px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .chip { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #f8fafc; color: var(--muted); font-size: 12px; font-weight: 600; }
     .chip:hover { color: var(--ink); border-color: #cbd5e1; }
     .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; margin-top: 14px; background: #fff; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { border-bottom: 1px solid #f0f2f7; padding: 11px 13px; text-align: left; white-space: nowrap; }
-    th {
-      background: #f2f4f9;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+    th { background: #f2f4f9; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: #f8faff; }
 
@@ -421,6 +379,7 @@
       font-size: 12px;
       border-radius: 999px;
     }
+
     .nama-link:hover { background: var(--primary); color: #fff; }
 
     .modal {
@@ -434,6 +393,7 @@
       padding: 16px;
       z-index: 60;
     }
+
     .modal.open { display: flex; }
 
     .modal-card {
@@ -443,21 +403,22 @@
       box-shadow: 0 24px 60px rgba(20, 24, 31, 0.22);
       padding: 22px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       text-align: center;
     }
+
     .modal-card.wide { max-width: 1060px; text-align: left; max-height: 88vh; overflow: auto; }
 
     #qrBox {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 190px;
+      min-height: 196px;
       margin: 10px 0;
-      background: #f8fafc;
+      background: #ffffff;
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
     }
 
     .toast {
@@ -475,16 +436,12 @@
       z-index: 99;
     }
 
+    .hint-owner { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
     @media (max-width: 960px) {
       body { padding: 10px; }
       .app-shell { grid-template-columns: 1fr; border-radius: 18px; }
-      .sidebar {
-        flex-direction: row;
-        padding: 10px 14px;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-        overflow-x: auto;
-      }
+      .sidebar { flex-direction: row; padding: 10px 14px; border-right: none; border-bottom: 1px solid var(--line); overflow-x: auto; }
       .logo { margin-bottom: 0; margin-right: 6px; flex-shrink: 0; }
       .sidebar-spacer { display: none; }
       .main { padding: 14px; }
@@ -608,6 +565,7 @@
         </div>
       </div>
 
+      <!-- TAB 1: TRANSAKSI -->
       <section id="tab-transaksi" class="card panel active">
         <form onsubmit="submitTransaksi(event)">
           <div class="grid">
@@ -634,6 +592,7 @@
         </form>
       </section>
 
+      <!-- TAB 2: PRODUK & QR -->
       <section id="tab-produk" class="card panel">
         <form onsubmit="submitProduk(event)">
           <div class="grid">
@@ -660,7 +619,7 @@
           <table>
             <thead>
               <tr>
-                <th>No QR</th><th>Nama Bahan Baku</th><th>Section</th>
+                <th>No QR</th><th>Nama Bahan Baku</th><th>Section</th><th>Karyawan</th>
                 <th>Qty Awal</th><th>Keluar</th><th>Qty Sisa</th><th>Aksi</th>
               </tr>
             </thead>
@@ -669,6 +628,7 @@
         </div>
       </section>
 
+      <!-- TAB 3: OPNAME -->
       <section id="tab-opname" class="card panel">
         <form onsubmit="submitOpname(event)">
           <div class="grid">
@@ -695,6 +655,7 @@
         </form>
       </section>
 
+      <!-- TAB 4: TABEL INPUT & LOG -->
       <section id="tab-tabel" class="card panel">
         <div class="toolbar">
           <span style="font-size:13.5px;font-weight:700">Klik nama karyawan untuk melihat riwayat kelola</span>
@@ -729,6 +690,7 @@
     </main>
   </div>
 
+  <!-- Modal Riwayat -->
   <div id="riwayatModal" class="modal" onclick="if(event.target===this)tutupRiwayat()">
     <div class="modal-card wide">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
@@ -752,6 +714,7 @@
     </div>
   </div>
 
+  <!-- Modal Izin Kamera -->
   <div id="camPermModal" class="modal" onclick="if(event.target===this)tutupModalIzinKamera()">
     <div class="modal-card" style="text-align:left">
       <h3 style="margin:0 0 6px;font-size:16px">Izinkan Akses Kamera</h3>
@@ -770,6 +733,7 @@
     </div>
   </div>
 
+  <!-- Modal QR -->
   <div id="qrModal" class="modal" onclick="if(event.target===this)tutupQR()">
     <div class="modal-card">
       <div id="qrBox"></div>
@@ -783,18 +747,30 @@
     </div>
   </div>
 
+  <!-- Modal Owner (Ubah Nama Bahan Baku, Karyawan, & Stok) -->
   <div id="ownerModal" class="modal" onclick="if(event.target===this)tutupOwner()">
     <div class="modal-card" style="text-align:left">
       <h3 id="ow-title" style="margin:0 0 12px;font-size:16px">Koreksi Owner</h3>
       <div style="display:grid;gap:10px">
         <div><label>No QR</label><input id="ow-noqr" readonly /></div>
-        <div><label>Qty Awal Baru</label><input id="ow-awal" type="number" step="any" min="0" /></div>
-        <div><label>Qty Sisa Baru</label><input id="ow-sisa" type="number" step="any" min="0" /></div>
+        <div>
+          <label>Nama Bahan Baku (Perintah Owner)</label>
+          <input id="ow-nama" type="text" placeholder="Nama bahan baku baru" required />
+          <div class="hint-owner">Mengubah nama produk akan ikut memperbarui tampilan QR &amp; label.</div>
+        </div>
+        <div>
+          <label>Nama Karyawan (Produk Sudah Masuk)</label>
+          <select id="ow-karyawan"></select>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+          <div><label>Qty Awal Baru</label><input id="ow-awal" type="number" step="any" min="0" /></div>
+          <div><label>Qty Sisa Baru</label><input id="ow-sisa" type="number" step="any" min="0" /></div>
+        </div>
         <div><label>PIN Owner</label><input id="ow-pin" type="password" placeholder="Masukkan PIN Owner" /></div>
         <div><label>Keterangan</label><input id="ow-ket" value="Koreksi oleh Owner" /></div>
       </div>
       <div class="actions">
-        <button type="button" class="primary" onclick="simpanOwner()">Simpan</button>
+        <button type="button" class="primary" onclick="simpanOwner()">Simpan Perubahan</button>
         <button type="button" class="danger" onclick="hapusOwner()">Hapus</button>
         <button type="button" class="ghost" onclick="tutupOwner()">Batal</button>
       </div>
@@ -851,6 +827,13 @@
       return "pill opname";
     }
 
+    function getKaryawanProduk(produk) {
+      if (produk.karyawan) return produk.karyawan;
+      const code = String(produk.noQr || "").replace(/\D/g, "");
+      const log = STATE.logs.find(l => String(l.noQr || "").replace(/\D/g, "") === code && l.karyawan);
+      return log ? log.karyawan : "-";
+    }
+
     function updateKPI() {
       const masuk = STATE.logs.filter(l => l.tipe === "MASUK_KANTOR").length;
       const keluar = STATE.logs.filter(l => l.tipe === "KELUAR_KANTOR").length;
@@ -889,6 +872,7 @@
       ["tr-karyawan", "pr-karyawan", "op-karyawan"].forEach(id => {
         document.getElementById(id).innerHTML = KARYAWAN.filter(k => k !== "Owner").map(k => `<option value="${k}">${k}</option>`).join("");
       });
+      document.getElementById("ow-karyawan").innerHTML = KARYAWAN.map(k => `<option value="${k}">${k}</option>`).join("");
       document.getElementById("tr-tanggal").value = new Date().toISOString().slice(0, 10);
       syncSection();
     }
@@ -993,21 +977,35 @@
     function renderTables() {
       const q = (document.getElementById("global-search").value || "").toLowerCase().trim();
 
-      const produkFiltered = STATE.produk.filter(p =>
-        !q || String(p.nama).toLowerCase().includes(q) || String(p.noQr).toLowerCase().includes(q) || String(p.sectionDefault).toLowerCase().includes(q)
-      );
-      document.getElementById("tbl-produk").innerHTML = produkFiltered.map(p => `
-        <tr>
-          <td style="font-family:monospace;font-weight:700">${p.noQr}</td>
-          <td>${p.nama}</td><td>${p.sectionDefault}</td>
-          <td>${p.qtyAwal} ${p.satuan}</td><td>${p.totalKeluar} ${p.satuan}</td>
-          <td><b>${p.qtySisa} ${p.satuan}</b></td>
-          <td style="display:flex;gap:6px">
-            <button type="button" class="sm ghost" onclick="bukaQR('${p.noQr}', '${p.nama.replace(/'/g, "\\'")}')">QR</button>
-            <button type="button" class="sm ghost" onclick="bukaOwnerEdit('${p.noQr}', ${p.qtyAwal}, ${p.qtySisa})">Edit</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="7">Belum ada data produk.</td></tr>`;
+      const produkFiltered = STATE.produk.filter(p => {
+        const kar = getKaryawanProduk(p);
+        return !q ||
+          String(p.nama).toLowerCase().includes(q) ||
+          String(p.noQr).toLowerCase().includes(q) ||
+          String(p.sectionDefault).toLowerCase().includes(q) ||
+          String(kar).toLowerCase().includes(q);
+      });
+
+      document.getElementById("tbl-produk").innerHTML = produkFiltered.map(p => {
+        const kar = getKaryawanProduk(p);
+        const safeNama = String(p.nama || "").replace(/'/g, "\\'");
+        const safeKar = String(kar || "").replace(/'/g, "\\'");
+        return `
+          <tr>
+            <td style="font-family:monospace;font-weight:700">${p.noQr}</td>
+            <td>${p.nama}</td>
+            <td>${p.sectionDefault}</td>
+            <td><button type="button" class="nama-link" onclick="bukaOwnerEdit('${p.noQr}', '${safeNama}', '${safeKar}', ${p.qtyAwal}, ${p.qtySisa})">${kar}</button></td>
+            <td>${p.qtyAwal} ${p.satuan}</td>
+            <td>${p.totalKeluar} ${p.satuan}</td>
+            <td><b>${p.qtySisa} ${p.satuan}</b></td>
+            <td style="display:flex;gap:6px">
+              <button type="button" class="sm ghost" onclick="bukaQR('${p.noQr}', '${safeNama}')">QR</button>
+              <button type="button" class="sm ghost" onclick="bukaOwnerEdit('${p.noQr}', '${safeNama}', '${safeKar}', ${p.qtyAwal}, ${p.qtySisa})">Edit</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="8">Belum ada data produk.</td></tr>`;
 
       const fSec = document.getElementById("filter-section").value;
       const fTipe = document.getElementById("filter-tipe").value;
@@ -1111,25 +1109,62 @@
       } catch (err) { toast(err.message); }
     }
 
-    function bukaOwnerEdit(noQr, qtyAwal, qtySisa) {
+    function bukaOwnerEdit(noQr, nama, karyawan, qtyAwal, qtySisa) {
+      const p = findProduk(noQr);
       document.getElementById("ow-noqr").value = noQr;
+      document.getElementById("ow-nama").value = nama || (p ? p.nama : "");
+      const selKar = document.getElementById("ow-karyawan");
+      const targetKar = karyawan || (p ? getKaryawanProduk(p) : "Owner");
+      if (targetKar && !Array.from(selKar.options).some(o => o.value === targetKar)) {
+        const opt = document.createElement("option");
+        opt.value = targetKar;
+        opt.textContent = targetKar;
+        selKar.appendChild(opt);
+      }
+      selKar.value = KARYAWAN.includes(targetKar) ? targetKar : "Owner";
       document.getElementById("ow-awal").value = qtyAwal;
       document.getElementById("ow-sisa").value = qtySisa;
       document.getElementById("ow-pin").value = "";
       document.getElementById("ownerModal").classList.add("open");
     }
+
     function tutupOwner() { document.getElementById("ownerModal").classList.remove("open"); }
 
     async function simpanOwner() {
       try {
+        const noQr = document.getElementById("ow-noqr").value;
+        const namaBaru = document.getElementById("ow-nama").value.trim();
+        const karyawanBaru = document.getElementById("ow-karyawan").value;
+        const pin = document.getElementById("ow-pin").value;
+        const keterangan = document.getElementById("ow-ket").value;
+
+        if (!namaBaru) {
+          toast("Nama bahan baku tidak boleh kosong.");
+          return;
+        }
+
         await apiCall("ubahOwner", {
-          noQr: document.getElementById("ow-noqr").value,
+          noQr,
+          nama: namaBaru,
+          newNama: namaBaru,
+          karyawan: karyawanBaru,
+          newKaryawan: karyawanBaru,
           newQtyAwal: Number(document.getElementById("ow-awal").value),
           newQtySisa: Number(document.getElementById("ow-sisa").value),
-          pin: document.getElementById("ow-pin").value,
-          keterangan: document.getElementById("ow-ket").value
+          pin,
+          keterangan
         });
-        tutupOwner(); toast("Stok diperbarui."); await muatData();
+
+        // Sinkronkan juga ke STATE lokal bila backend belum mengembalikan field baru
+        const targetProd = findProduk(noQr);
+        if (targetProd) {
+          targetProd.nama = namaBaru;
+          targetProd.karyawan = karyawanBaru;
+        }
+
+        tutupOwner();
+        toast("Nama produk, karyawan & stok diperbarui.");
+        await muatData();
       } catch (err) { toast(err.message); }
     }
 
@@ -1191,14 +1226,14 @@
       const nama = String(document.getElementById("qrNama").textContent || "").trim();
 
       const size = 900;
-      const padX = 70;
-      const topPad = 48;
-      const qrSize = 470;
-      const gapQrCode = 46;
+      const padX = 72;
+      const topPad = 56;
+      const qrSize = 460;
+      const gapQrCode = 48;
       const codeFontSize = 54;
       const gapCodeNama = 44;
-      const namaFontSize = 44;
-      const namaLineHeight = 58;
+      const namaFontSize = 42;
+      const namaLineHeight = 56;
 
       const out = document.createElement("canvas");
       out.width = size;
@@ -1234,7 +1269,7 @@
       a.href = url;
       a.download = `QR-${code || "label"}.png`;
       a.click();
-      toast("Label QR PNG tersimpan.");
+      toast("Foto QR tersimpan tanpa terpotong.");
     }
 
     function isiHasilScan(raw) {
@@ -1334,5 +1369,3 @@
   </script>
 </body>
 </html>
-
-```
