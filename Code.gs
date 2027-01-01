@@ -9,7 +9,7 @@ const VALID_SATUAN = ["kg", "gram", "liter", "pcs"];
 const VALID_SECTION = ["Bar", "Kitchen", "Server", "Kantor"];
 const VALID_KARYAWAN = [
   "Arief", "Huda", "Diah", "Suci", "David", "Adelia Cantika",
-  "Yanuar", "Abe", "Winda", "Adel Apriliana", "Idul", "Admin"
+  "Yanuar", "Abe", "Winda", "Adel Apriliana", "Idul", "Admin", "Owner"
 ];
 
 function doGet() {
@@ -35,10 +35,12 @@ function getProdukSheet_() {
   if (sh.getLastRow() === 0) {
     sh.appendRow([
       "noQr", "nama", "satuan", "sectionDefault",
-      "qtyAwal", "totalKeluar", "qtySisa", "updatedAt"
+      "qtyAwal", "totalKeluar", "qtySisa", "updatedAt", "karyawan"
     ]);
-    sh.getRange(1, 1, 1, 8).setFontWeight("bold").setBackground("#e5e7eb");
+    sh.getRange(1, 1, 1, 9).setFontWeight("bold").setBackground("#e5e7eb");
     sh.setFrozenRows(1);
+  } else if (sh.getLastColumn() < 9) {
+    sh.getRange(1, 9).setValue("karyawan").setFontWeight("bold").setBackground("#e5e7eb");
   }
   return sh;
 }
@@ -94,9 +96,10 @@ function ambilDataInventori() {
   const tz = Session.getScriptTimeZone() || "Asia/Jakarta";
 
   const pLast = pSh.getLastRow();
+  const pCols = Math.max(8, pSh.getLastColumn());
   const produk = [];
   if (pLast > 1) {
-    const vals = pSh.getRange(2, 1, pLast - 1, 8).getValues();
+    const vals = pSh.getRange(2, 1, pLast - 1, pCols).getValues();
     vals.forEach(r => {
       if (!r[0] && !r[1]) return;
       produk.push({
@@ -109,7 +112,8 @@ function ambilDataInventori() {
         qtySisa: Number(r[6] || 0),
         updatedAt: r[7] instanceof Date
           ? Utilities.formatDate(r[7], tz, "yyyy-MM-dd HH:mm")
-          : String(r[7] || "")
+          : String(r[7] || ""),
+        karyawan: String(r[8] || "")
       });
     });
   }
@@ -205,7 +209,7 @@ function simpanProdukBaru(payload) {
     const waktu = Utilities.formatDate(now, tz, "yyyy-MM-dd HH:mm:ss");
     const noUrut = Math.max(1, lSh.getLastRow());
 
-    pSh.appendRow([noQr, nama, satuan, section, qtyAwal, 0, qtyAwal, waktu]);
+    pSh.appendRow([noQr, nama, satuan, section, qtyAwal, 0, qtyAwal, waktu, karyawan]);
     lSh.appendRow([
       noUrut, tgl, karyawan, "MASUK_KANTOR", section,
       noQr, nama, satuan, qtyAwal, 0, qtyAwal,
@@ -367,15 +371,11 @@ function simpanStockOpname(payload) {
   }
 }
 
-function ubahQuantityOwner(noQr, newQtySisa, newQtyAwal, pin, keterangan) {
-  if (!cekOwnerPin(pin)) throw new Error("PIN Owner salah.");
+function ubahOwner(payload) {
+  if (!cekOwnerPin(payload.pin)) throw new Error("PIN Owner salah.");
 
-  const code = normalizeNoQr_(noQr);
-  const sisaBaru = Number(newQtySisa);
-  const awalBaru = Number(newQtyAwal);
-  if (isNaN(sisaBaru) || sisaBaru < 0 || isNaN(awalBaru) || awalBaru < 0) {
-    throw new Error("Quantity tidak valid.");
-  }
+  const code = normalizeNoQr_(payload.noQr);
+  if (!code) throw new Error("No QR tidak valid.");
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -387,23 +387,74 @@ function ubahQuantityOwner(noQr, newQtySisa, newQtyAwal, pin, keterangan) {
     for (let i = 1; i < data.length; i++) {
       if (normalizeNoQr_(data[i][0]) === code) {
         const rowIdx = i + 1;
-        const nama = String(data[i][1]);
-        const satuan = String(data[i][2]);
-        const section = String(data[i][3]);
+        const namaLama = String(data[i][1] || "");
+        const satuan = String(data[i][2] || "pcs");
+        const section = String(data[i][3] || "Kantor");
+        const awalLama = Number(data[i][4] || 0);
         const totalKeluar = Number(data[i][5] || 0);
+        const sisaLama = Number(data[i][6] || 0);
+
+        const rawNama = payload.nama !== undefined ? payload.nama : payload.newNama;
+        const namaBaru = rawNama !== undefined && String(rawNama).trim() !== ""
+          ? String(rawNama).trim()
+          : namaLama;
+
+        const rawKar = payload.karyawan !== undefined ? payload.karyawan : payload.newKaryawan;
+        const karyawanBaru = rawKar !== undefined && String(rawKar).trim() !== ""
+          ? String(rawKar).trim()
+          : String(data[i][8] || "Owner");
+
+        const rawAwal = payload.newQtyAwal !== undefined ? payload.newQtyAwal : payload.qtyAwal;
+        const rawSisa = payload.newQtySisa !== undefined ? payload.newQtySisa : payload.qtySisa;
+
+        const awalBaru = (rawAwal === undefined || rawAwal === null || rawAwal === "")
+          ? awalLama
+          : Number(rawAwal);
+        const sisaBaru = (rawSisa === undefined || rawSisa === null || rawSisa === "")
+          ? sisaLama
+          : Number(rawSisa);
+
+        if (!Number.isFinite(awalBaru) || awalBaru < 0 || !Number.isFinite(sisaBaru) || sisaBaru < 0) {
+          throw new Error("Quantity tidak valid.");
+        }
+
         const tz = Session.getScriptTimeZone() || "Asia/Jakarta";
         const now = new Date();
         const tgl = Utilities.formatDate(now, tz, "yyyy-MM-dd");
         const waktu = Utilities.formatDate(now, tz, "yyyy-MM-dd HH:mm:ss");
         const noUrut = Math.max(1, lSh.getLastRow());
 
+        pSh.getRange(rowIdx, 2).setValue(namaBaru);
         pSh.getRange(rowIdx, 5, 1, 4).setValues([[awalBaru, totalKeluar, sisaBaru, waktu]]);
+        pSh.getRange(rowIdx, 9).setValue(karyawanBaru);
+
+        // Update nama produk pada log transaksi sebelumnya jika nama berubah
+        if (namaBaru !== namaLama) {
+          const lLast = lSh.getLastRow();
+          if (lLast > 1) {
+            const logVals = lSh.getRange(2, 1, lLast - 1, 13).getValues();
+            for (let r = 0; r < logVals.length; r++) {
+              if (normalizeNoQr_(logVals[r][5]) === code) {
+                lSh.getRange(r + 2, 7).setValue(namaBaru);
+              }
+            }
+          }
+        }
+
         lSh.appendRow([
-          noUrut, tgl, "Owner", "KOREKSI_OWNER", section,
-          code, nama, satuan, awalBaru, 0, sisaBaru,
-          String(keterangan || "Ubah quantity oleh Owner"), waktu
+          noUrut, tgl, karyawanBaru || "Owner", "KOREKSI_OWNER", section,
+          code, namaBaru, satuan, awalBaru, 0, sisaBaru,
+          String(payload.keterangan || "Koreksi oleh Owner"), waktu
         ]);
-        return { ok: true, noQr: code, qtyAwal: awalBaru, qtySisa: sisaBaru };
+
+        return {
+          ok: true,
+          noQr: code,
+          nama: namaBaru,
+          karyawan: karyawanBaru,
+          qtyAwal: awalBaru,
+          qtySisa: sisaBaru
+        };
       }
     }
     throw new Error("Produk tidak ditemukan.");
@@ -450,13 +501,7 @@ function doPost(e) {
     } else if (action === "opname") {
       data = simpanStockOpname(payload);
     } else if (action === "ubahOwner") {
-      data = ubahQuantityOwner(
-        payload.noQr,
-        payload.qtySisa,
-        payload.qtyAwal,
-        payload.pin,
-        payload.keterangan
-      );
+      data = ubahOwner(payload);
     } else if (action === "hapusOwner") {
       data = hapusProdukOwner(payload.noQr, payload.pin);
     } else {
