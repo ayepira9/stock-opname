@@ -747,7 +747,7 @@
     </div>
   </div>
 
-  <!-- Modal Owner (Ubah Nama Bahan Baku, Karyawan, & Stok) -->
+  <!-- Modal Owner -->
   <div id="ownerModal" class="modal" onclick="if(event.target===this)tutupOwner()">
     <div class="modal-card" style="text-align:left">
       <h3 id="ow-title" style="margin:0 0 12px;font-size:16px">Koreksi Owner</h3>
@@ -763,9 +763,10 @@
           <select id="ow-karyawan"></select>
         </div>
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
-          <div><label>Qty Awal Baru</label><input id="ow-awal" type="number" step="any" min="0" /></div>
-          <div><label>Qty Sisa Baru</label><input id="ow-sisa" type="number" step="any" min="0" /></div>
+          <div><label>Qty Awal (Opsional)</label><input id="ow-awal" type="number" step="any" min="0" /></div>
+          <div><label>Qty Sisa (Opsional)</label><input id="ow-sisa" type="number" step="any" min="0" /></div>
         </div>
+        <div class="hint-owner">Biarkan Qty sama jika hanya ingin ubah nama bahan baku atau karyawan.</div>
         <div><label>PIN Owner</label><input id="ow-pin" type="password" placeholder="Masukkan PIN Owner" /></div>
         <div><label>Keterangan</label><input id="ow-ket" value="Koreksi oleh Owner" /></div>
       </div>
@@ -792,6 +793,7 @@
     let activeTarget = "transaksi";
     let activeKaryawanFilter = "";
     let html5Qr = null;
+    let ownerSnapshot = { qtyAwal: 0, qtySisa: 0 };
 
     async function apiCall(action, payload = {}) {
       const res = await fetch(API_URL, {
@@ -1111,6 +1113,10 @@
 
     function bukaOwnerEdit(noQr, nama, karyawan, qtyAwal, qtySisa) {
       const p = findProduk(noQr);
+      const awalVal = Number(qtyAwal ?? (p ? p.qtyAwal : 0)) || 0;
+      const sisaVal = Number(qtySisa ?? (p ? p.qtySisa : 0)) || 0;
+      ownerSnapshot = { qtyAwal: awalVal, qtySisa: sisaVal };
+
       document.getElementById("ow-noqr").value = noQr;
       document.getElementById("ow-nama").value = nama || (p ? p.nama : "");
       const selKar = document.getElementById("ow-karyawan");
@@ -1122,13 +1128,20 @@
         selKar.appendChild(opt);
       }
       selKar.value = KARYAWAN.includes(targetKar) ? targetKar : "Owner";
-      document.getElementById("ow-awal").value = qtyAwal;
-      document.getElementById("ow-sisa").value = qtySisa;
+      document.getElementById("ow-awal").value = awalVal;
+      document.getElementById("ow-sisa").value = sisaVal;
       document.getElementById("ow-pin").value = "";
       document.getElementById("ownerModal").classList.add("open");
     }
 
     function tutupOwner() { document.getElementById("ownerModal").classList.remove("open"); }
+
+    function parseOptionalQty(inputId, fallback) {
+      const raw = document.getElementById(inputId).value;
+      if (raw === "" || raw === null || raw === undefined) return fallback;
+      const num = Number(raw);
+      return Number.isFinite(num) && num >= 0 ? num : fallback;
+    }
 
     async function simpanOwner() {
       try {
@@ -1143,19 +1156,46 @@
           return;
         }
 
-        await apiCall("ubahOwner", {
+        const awalBaru = parseOptionalQty("ow-awal", ownerSnapshot.qtyAwal);
+        const sisaBaru = parseOptionalQty("ow-sisa", ownerSnapshot.qtySisa);
+        const qtyBerubah = awalBaru !== ownerSnapshot.qtyAwal || sisaBaru !== ownerSnapshot.qtySisa;
+
+        const payload = {
           noQr,
           nama: namaBaru,
           newNama: namaBaru,
           karyawan: karyawanBaru,
           newKaryawan: karyawanBaru,
-          newQtyAwal: Number(document.getElementById("ow-awal").value),
-          newQtySisa: Number(document.getElementById("ow-sisa").value),
           pin,
           keterangan
-        });
+        };
 
-        // Sinkronkan juga ke STATE lokal bila backend belum mengembalikan field baru
+        if (qtyBerubah) {
+          payload.newQtyAwal = awalBaru;
+          payload.newQtySisa = sisaBaru;
+        }
+
+        try {
+          await apiCall("ubahOwner", payload);
+        } catch (err) {
+          const msg = String(err.message || "").toLowerCase();
+          if (msg.includes("quantity") || msg.includes("qty")) {
+            await apiCall("ubahOwner", {
+              noQr,
+              nama: namaBaru,
+              newNama: namaBaru,
+              karyawan: karyawanBaru,
+              newKaryawan: karyawanBaru,
+              newQtyAwal: ownerSnapshot.qtyAwal,
+              newQtySisa: ownerSnapshot.qtySisa,
+              pin,
+              keterangan
+            });
+          } else {
+            throw err;
+          }
+        }
+
         const targetProd = findProduk(noQr);
         if (targetProd) {
           targetProd.nama = namaBaru;
@@ -1163,7 +1203,7 @@
         }
 
         tutupOwner();
-        toast("Nama produk, karyawan & stok diperbarui.");
+        toast("Perubahan tersimpan.");
         await muatData();
       } catch (err) { toast(err.message); }
     }
