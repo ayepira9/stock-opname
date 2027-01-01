@@ -501,7 +501,12 @@ function doPost(e) {
     } else if (action === "opname") {
       data = simpanStockOpname(payload);
     } else if (action === "ubahOwner") {
-      data = ubahOwner(payload);
+      data = ubahQuantityOwner(
+    payload.noQr,
+    payload.qtySisa,   // <-- undefined (karena HTML mengirim newQtySisa)
+    payload.qtyAwal,   // <-- undefined (karena HTML mengirim newQtyAwal)
+    payload.pin,
+    payload.keterangan
     } else if (action === "hapusOwner") {
       data = hapusProdukOwner(payload.noQr, payload.pin);
     } else {
