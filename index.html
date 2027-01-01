@@ -15,10 +15,10 @@
       --ink: #14181f;
       --muted: #7b8494;
       --line: #e8ecf4;
-      --primary: #4f46e5;       /* electric indigo dari kartu Revenue */
+      --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
-      --dark: #14181f;          /* tombol hitam bulat/pill di referensi */
+      --dark: #14181f;
       --blue-soft: #9ec0ff;
       --peach-soft: #f5aa79;
       --yellow-soft: #f7e48b;
@@ -45,7 +45,6 @@
       line-height: 1.45;
     }
 
-    /* App Shell persis seperti gambar */
     .app-shell {
       max-width: 1380px;
       margin: 0 auto;
@@ -59,7 +58,6 @@
       min-height: calc(100vh - 40px);
     }
 
-    /* Sidebar Kiri */
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--line);
@@ -101,22 +99,15 @@
       padding: 0;
     }
 
-    .nav-icon:hover {
-      background: var(--shell);
-      color: var(--ink);
-    }
-
+    .nav-icon:hover { background: var(--shell); color: var(--ink); }
     .nav-icon.active {
       background: var(--dark);
       color: #ffffff;
       box-shadow: 0 6px 14px rgba(20, 24, 31, 0.22);
     }
-
     .nav-icon svg { width: 20px; height: 20px; }
-
     .sidebar-spacer { flex: 1; }
 
-    /* Area Konten Kanan */
     .main {
       padding: 18px 26px 28px;
       display: flex;
@@ -125,7 +116,6 @@
       min-width: 0;
     }
 
-    /* Topbar */
     .topbar {
       display: flex;
       align-items: center;
@@ -170,11 +160,7 @@
       border-radius: 999px;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
 
     .circle-btn {
       width: 38px;
@@ -206,7 +192,6 @@
       justify-content: center;
     }
 
-    /* Heading Section */
     .page-head {
       display: flex;
       justify-content: space-between;
@@ -223,18 +208,9 @@
       color: var(--ink);
     }
 
-    .page-sub {
-      margin: 3px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .page-sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
 
-    /* Tab Bar Pill di bawah Heading */
-    .tab-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .tab-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .tab-btn {
       height: 36px;
@@ -250,13 +226,8 @@
     }
 
     .tab-btn:hover { color: var(--ink); border-color: #cbd5e1; }
-    .tab-btn.active {
-      background: var(--dark);
-      border-color: var(--dark);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--dark); border-color: var(--dark); color: #fff; }
 
-    /* 4 Kartu KPI Pastel seperti "Order list" pada gambar */
     .kpi-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -279,13 +250,7 @@
       border-color: transparent;
     }
 
-    .kpi-head {
-      padding: 10px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
+    .kpi-head { padding: 10px 14px; font-size: 12px; font-weight: 600; color: var(--ink); }
     .kpi-card.blue .kpi-head { background: var(--blue-soft); }
     .kpi-card.peach .kpi-head { background: var(--peach-soft); }
     .kpi-card.yellow .kpi-head { background: var(--yellow-soft); }
@@ -299,21 +264,10 @@
       gap: 8px;
     }
 
-    .kpi-val {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .kpi-note {
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 16px 12px;
-    }
-
+    .kpi-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 11px; color: var(--muted); padding: 0 16px 12px; }
     .kpi-card.indigo .kpi-note { color: rgba(255,255,255,0.78); }
 
-    /* Kartu Scan QR & Panel */
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -333,24 +287,12 @@
       gap: 12px;
     }
 
-    .scan-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
+    .scan-title { font-size: 15px; font-weight: 700; color: var(--ink); }
     .scan-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    #reader {
-      max-width: 360px;
-      margin: 12px auto 0;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
+    #reader { max-width: 360px; margin: 12px auto 0; border-radius: 14px; overflow: hidden; }
     .msg { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
-    /* Tombol bergaya referensi */
     button, .btn-label {
       display: inline-flex;
       align-items: center;
@@ -371,52 +313,16 @@
     }
 
     button:hover, .btn-label:hover { opacity: 0.9; transform: translateY(-1px); }
-
-    button.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     button.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    button.ghost, .btn-label.ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+    button.ghost:hover, .btn-label.ghost:hover { background: var(--shell); border-color: #cbd5e1; }
+    button.danger { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
+    button.sm { height: 30px; padding: 0 12px; font-size: 12px; }
 
-    button.ghost, .btn-label.ghost {
-      background: var(--surface);
-      border-color: var(--line);
-      color: var(--ink);
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
 
-    button.ghost:hover, .btn-label.ghost:hover {
-      background: var(--shell);
-      border-color: #cbd5e1;
-    }
-
-    button.danger {
-      background: #fee2e2;
-      border-color: #fecaca;
-      color: #b91c1c;
-    }
-
-    button.sm {
-      height: 30px;
-      padding: 0 12px;
-      font-size: 12px;
-    }
-
-    /* Form Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
 
     input, select {
       width: 100%;
@@ -456,12 +362,7 @@
 
     .summary b { color: var(--ink); font-weight: 700; }
 
-    .output-card {
-      border-top: 1px solid var(--line);
-      margin-top: 12px;
-      padding-top: 12px;
-    }
-
+    .output-card { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
     .output-head {
       display: flex;
       justify-content: space-between;
@@ -473,33 +374,16 @@
       font-weight: 700;
     }
 
-    /* Pill Status */
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .pill.masuk { background: #dcfce7; color: #166534; }
     .pill.keluar { background: #ffedd5; color: #c2410c; }
     .pill.opname { background: #fef9c3; color: #854d0e; }
 
-    /* Filter Chips & Toolbar */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .toolbar-controls { display: flex; gap: 8px; flex-wrap: wrap; }
     .toolbar-controls select { width: auto; min-width: 160px; height: 36px; border-radius: 999px; }
 
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-
     .chip {
       height: 30px;
       padding: 0 12px;
@@ -510,19 +394,10 @@
       font-size: 12px;
       font-weight: 600;
     }
-
     .chip:hover { color: var(--ink); border-color: #cbd5e1; }
     .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    /* Tabel Modern ala Order List */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      margin-top: 14px;
-      background: #fff;
-    }
-
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; margin-top: 14px; background: #fff; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { border-bottom: 1px solid #f0f2f7; padding: 11px 13px; text-align: left; white-space: nowrap; }
     th {
@@ -546,10 +421,8 @@
       font-size: 12px;
       border-radius: 999px;
     }
-
     .nama-link:hover { background: var(--primary); color: #fff; }
 
-    /* Modals */
     .modal {
       display: none;
       position: fixed;
@@ -561,7 +434,6 @@
       padding: 16px;
       z-index: 60;
     }
-
     .modal.open { display: flex; }
 
     .modal-card {
@@ -574,7 +446,6 @@
       max-width: 420px;
       text-align: center;
     }
-
     .modal-card.wide { max-width: 1060px; text-align: left; max-height: 88vh; overflow: auto; }
 
     #qrBox {
@@ -604,7 +475,6 @@
       z-index: 99;
     }
 
-    /* Responsif HP */
     @media (max-width: 960px) {
       body { padding: 10px; }
       .app-shell { grid-template-columns: 1fr; border-radius: 18px; }
@@ -638,7 +508,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- SIDEBAR IKON -->
     <aside class="sidebar">
       <div class="logo">QR</div>
       <button type="button" class="nav-icon active" title="Transaksi & Scan QR" onclick="gantiTab('transaksi', this)">
@@ -659,9 +528,7 @@
       </button>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main">
-      <!-- TOPBAR -->
       <div class="topbar">
         <div class="search-pill">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b8494" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -679,7 +546,6 @@
         </div>
       </div>
 
-      <!-- PAGE HEADER & TABS -->
       <div class="page-head">
         <div>
           <h1>Inventori &amp; Stock Opname</h1>
@@ -693,7 +559,6 @@
         </div>
       </div>
 
-      <!-- 4 KARTU KPI PASTEL (SEPERTI REFERENSI) -->
       <div class="kpi-row">
         <div class="kpi-card blue">
           <div class="kpi-head">Masuk kantor</div>
@@ -717,7 +582,6 @@
         </div>
       </div>
 
-      <!-- KARTU PEMINDAI QR -->
       <div class="card">
         <div class="scan-head">
           <div>
@@ -744,7 +608,6 @@
         </div>
       </div>
 
-      <!-- TAB 1: TRANSAKSI -->
       <section id="tab-transaksi" class="card panel active">
         <form onsubmit="submitTransaksi(event)">
           <div class="grid">
@@ -771,7 +634,6 @@
         </form>
       </section>
 
-      <!-- TAB 2: PRODUK & QR -->
       <section id="tab-produk" class="card panel">
         <form onsubmit="submitProduk(event)">
           <div class="grid">
@@ -807,7 +669,6 @@
         </div>
       </section>
 
-      <!-- TAB 3: OPNAME -->
       <section id="tab-opname" class="card panel">
         <form onsubmit="submitOpname(event)">
           <div class="grid">
@@ -834,7 +695,6 @@
         </form>
       </section>
 
-      <!-- TAB 4: TABEL INPUT & LOG -->
       <section id="tab-tabel" class="card panel">
         <div class="toolbar">
           <span style="font-size:13.5px;font-weight:700">Klik nama karyawan untuk melihat riwayat kelola</span>
@@ -869,7 +729,6 @@
     </main>
   </div>
 
-  <!-- Modal Riwayat -->
   <div id="riwayatModal" class="modal" onclick="if(event.target===this)tutupRiwayat()">
     <div class="modal-card wide">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
@@ -893,7 +752,6 @@
     </div>
   </div>
 
-  <!-- Modal Izin Kamera -->
   <div id="camPermModal" class="modal" onclick="if(event.target===this)tutupModalIzinKamera()">
     <div class="modal-card" style="text-align:left">
       <h3 style="margin:0 0 6px;font-size:16px">Izinkan Akses Kamera</h3>
@@ -912,7 +770,6 @@
     </div>
   </div>
 
-  <!-- Modal QR -->
   <div id="qrModal" class="modal" onclick="if(event.target===this)tutupQR()">
     <div class="modal-card">
       <div id="qrBox"></div>
@@ -926,7 +783,6 @@
     </div>
   </div>
 
-  <!-- Modal Owner -->
   <div id="ownerModal" class="modal" onclick="if(event.target===this)tutupOwner()">
     <div class="modal-card" style="text-align:left">
       <h3 id="ow-title" style="margin:0 0 12px;font-size:16px">Koreksi Owner</h3>
@@ -1298,15 +1154,87 @@
     }
     function tutupQR() { document.getElementById("qrModal").classList.remove("open"); }
 
-    function downloadQR() {
-      const img = document.querySelector("#qrBox img");
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return ["-"];
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? line + " " + word : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          line = test;
+        } else {
+          if (line) lines.push(line);
+          line = word;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function getQrSourceElement() {
       const canvas = document.querySelector("#qrBox canvas");
-      const url = img ? img.src : (canvas ? canvas.toDataURL("image/png") : "");
-      if (!url) return;
+      if (canvas && canvas.width > 0) return canvas;
+      const img = document.querySelector("#qrBox img");
+      if (img && img.complete && img.naturalWidth > 0) return img;
+      return null;
+    }
+
+    function downloadQR() {
+      const qrEl = getQrSourceElement();
+      if (!qrEl) {
+        toast("QR belum siap diunduh.");
+        return;
+      }
+
+      const code = String(document.getElementById("qrCode").textContent || "").trim();
+      const nama = String(document.getElementById("qrNama").textContent || "").trim();
+
+      const size = 900;
+      const padX = 70;
+      const topPad = 48;
+      const qrSize = 470;
+      const gapQrCode = 46;
+      const codeFontSize = 54;
+      const gapCodeNama = 44;
+      const namaFontSize = 44;
+      const namaLineHeight = 58;
+
+      const out = document.createElement("canvas");
+      out.width = size;
+      out.height = size;
+      const ctx = out.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+
+      const qrX = Math.round((size - qrSize) / 2);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(qrEl, qrX, topPad, qrSize, qrSize);
+
+      const codeY = topPad + qrSize + gapQrCode + codeFontSize * 0.8;
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = `700 ${codeFontSize}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      ctx.fillText(code, size / 2, codeY);
+
+      ctx.font = `700 ${namaFontSize}px system-ui, -apple-system, sans-serif`;
+      const maxTextWidth = size - padX * 2;
+      const lines = wrapCanvasText(ctx, nama, maxTextWidth).slice(0, 3);
+
+      let namaY = codeY + gapCodeNama + namaFontSize * 0.8;
+      for (const line of lines) {
+        ctx.fillText(line, size / 2, namaY, maxTextWidth);
+        namaY += namaLineHeight;
+      }
+
+      const url = out.toDataURL("image/png");
       const a = document.createElement("a");
       a.href = url;
-      a.download = `QR-${document.getElementById("qrCode").textContent}.png`;
+      a.download = `QR-${code || "label"}.png`;
       a.click();
+      toast("Label QR PNG tersimpan.");
     }
 
     function isiHasilScan(raw) {
