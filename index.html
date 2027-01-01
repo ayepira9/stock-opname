@@ -678,7 +678,7 @@
           <table>
             <thead>
               <tr>
-                <th>No</th><th>Tanggal</th><th>Section</th><th>Tipe</th>
+                <th>No</th><th>Tanggal</th><th>Jam</th><th>Section</th><th>Tipe</th>
                 <th>Karyawan</th><th>Bahan Baku</th><th>No QR</th>
                 <th>Awal</th><th>Keluar</th><th>Sisa</th><th>Keterangan</th>
               </tr>
@@ -704,7 +704,7 @@
         <table>
           <thead>
             <tr>
-              <th>Tanggal</th><th>Section</th><th>Tipe</th><th>Bahan Baku</th>
+              <th>Tanggal</th><th>Jam</th><th>Section</th><th>Tipe</th><th>Bahan Baku</th>
               <th>No QR</th><th>Awal</th><th>Keluar</th><th>Sisa</th><th>Keterangan</th>
             </tr>
           </thead>
@@ -779,7 +779,6 @@
   </div>
 
   <div id="toast" class="toast"></div>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwN1Arl-DGbty4ghJgGYeQ7BoQnM-LyfTDXZ6T2iSIqelLCqhMiV2EiypRARjjrrUFBzw/exec";
     const OWNER_OVERRIDE_KEY = "qr_owner_overrides_v1";
@@ -795,6 +794,14 @@
     let activeKaryawanFilter = "";
     let html5Qr = null;
     let ownerSnapshot = { qtyAwal: 0, qtySisa: 0 };
+
+    function formatJamMenit(raw) {
+      if (!raw) return "-";
+      const s = String(raw).trim();
+      const m = s.match(/(\d{2}:\d{2})/);
+      if (m) return m[1];
+      return new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false });
+    }
 
     function loadOwnerOverrides() {
       try { return JSON.parse(localStorage.getItem(OWNER_OVERRIDE_KEY) || "{}"); }
@@ -873,13 +880,16 @@
 
     function tampilkanOutputRingkas(info) {
       const box = document.getElementById("outputScanBox");
+      const jamNow = info.waktu
+        ? formatJamMenit(info.waktu)
+        : new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false });
       document.getElementById("outTipeBadge").className = pillClass(info.tipe);
       document.getElementById("outTipeBadge").textContent = `${labelTipe(info.tipe)} (${info.tipe || "-"})`;
       document.getElementById("outDetailGrid").innerHTML =
         `<span>No QR: <b>${info.noQr || "-"}</b></span>` +
         `<span>Produk: <b>${info.nama || "-"}</b></span>` +
         `<span>Section: <b>${info.section || "-"}</b></span>` +
-        `<span>Tanggal: <b>${info.tanggal || "-"}</b></span>` +
+        `<span>Tanggal: <b>${info.tanggal || "-"} ${jamNow}</b></span>` +
         `<span>Karyawan: <b>${info.karyawan || "-"}</b></span>` +
         `<span>Qty: <b>${info.qty ?? "-"} ${info.satuan || ""}</b></span>` +
         `<span>Sisa: <b>${info.qtySisa ?? "-"} ${info.satuan || ""}</b></span>` +
@@ -990,13 +1000,13 @@
       document.getElementById("rw-sub").textContent = `${rows.length} catatan`;
       document.getElementById("rw-tbody").innerHTML = rows.map(l => `
         <tr>
-          <td>${l.tanggal || "-"}</td><td>${l.section || "-"}</td>
+          <td>${l.tanggal || "-"}</td><td>${formatJamMenit(l.waktu)}</td><td>${l.section || "-"}</td>
           <td><span class="${pillClass(l.tipe)}">${labelTipe(l.tipe)}</span></td>
           <td>${l.nama || "-"}</td><td style="font-family:monospace">${l.noQr || "-"}</td>
           <td>${l.qtyAwal} ${l.satuan}</td><td>${l.pengambilan} ${l.satuan}</td>
           <td><b>${l.qtySisa} ${l.satuan}</b></td><td>${l.keterangan || "-"}</td>
         </tr>
-      `).join("") || `<tr><td colspan="9">Belum ada riwayat.</td></tr>`;
+      `).join("") || `<tr><td colspan="10">Belum ada riwayat.</td></tr>`;
       document.getElementById("riwayatModal").classList.add("open");
     }
 
@@ -1057,7 +1067,7 @@
         const namaTampil = (overrides[code] && overrides[code].nama) ? overrides[code].nama : l.nama;
         return `
           <tr>
-            <td>${i + 1}</td><td>${l.tanggal || "-"}</td><td>${l.section || "-"}</td>
+            <td>${i + 1}</td><td>${l.tanggal || "-"}</td><td>${formatJamMenit(l.waktu)}</td><td>${l.section || "-"}</td>
             <td><span class="${pillClass(l.tipe)}">${labelTipe(l.tipe)}</span></td>
             <td><button type="button" class="nama-link" onclick="bukaRiwayatKaryawan('${String(l.karyawan || "-").replace(/'/g, "\\'")}')">${l.karyawan || "-"}</button></td>
             <td>${namaTampil || "-"}</td><td style="font-family:monospace">${l.noQr || "-"}</td>
@@ -1065,7 +1075,7 @@
             <td><b>${l.qtySisa} ${l.satuan}</b></td><td>${l.keterangan || "-"}</td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="11">Belum ada log.</td></tr>`;
+      }).join("") || `<tr><td colspan="12">Belum ada log.</td></tr>`;
     }
 
     async function muatData() {
